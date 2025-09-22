@@ -1,0 +1,100 @@
+"""Command-line entry point: `triage <command>`.
+
+Run `triage --help` for the list of commands.
+"""
+
+import argparse
+import sys
+
+from triage import __version__, rules, store
+
+
+def _get_issue(issue_id):
+    issue = store.find(issue_id)
+    if issue is None:
+        print(f"No issue with id {issue_id}.", file=sys.stderr)
+    return issue
+
+
+def cmd_list(args):
+    if args.which == "all":
+        issues = store.load_all()
+    else:
+        issues = store.load(args.which)
+    for issue in issues:
+        labels = issue.get("labels") or rules.label(issue)
+        print(
+            f"#{issue['id']:<5} {issue['state']:<7} {labels['type']:<16} "
+            f"{labels['severity']:<3} {labels['component']:<9} {issue['title']}"
+        )
+    return 0
+
+
+def cmd_show(args):
+    issue = _get_issue(args.id)
+    if issue is None:
+        return 1
+    print(f"#{issue['id']}  {issue['title']}")
+    print(f"State:    {issue['state']}")
+    print(f"Author:   {issue['author']}")
+    print(f"Created:  {issue['created']}")
+    if issue.get("closed"):
+        print(f"Closed:   {issue['closed']}")
+    if issue.get("labels"):
+        labels = issue["labels"]
+        print(f"Labels:   {labels['type']}, {labels['severity']}, {labels['component']}")
+    if issue.get("resolution"):
+        print(f"Resolution: {issue['resolution']}")
+    print()
+    print(issue["body"])
+    return 0
+
+
+def cmd_label(args):
+    issue = _get_issue(args.id)
+    if issue is None:
+        return 1
+    result = rules.label(issue)
+    print(f"#{issue['id']}  {issue['title']}")
+    print(f"Type:      {result['type']}")
+    print(f"Severity:  {result['severity']}")
+    print(f"Component: {result['component']}")
+    print(f"Matched:   {', '.join(result['matched']) or '(no keywords, used defaults)'}")
+    if issue["state"] == "closed" and issue.get("labels"):
+        final = issue["labels"]
+        print(f"Final labels: {final['type']}, {final['severity']}, {final['component']}")
+    return 0
+
+
+def build_parser():
+    parser = argparse.ArgumentParser(prog="triage", description="Triage Pinejot issue reports.")
+    parser.add_argument("--version", action="version", version=f"triage {__version__}")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("list", help="list issues with their labels")
+    p.add_argument(
+        "which",
+        nargs="?",
+        default="open",
+        choices=["open", "closed", "all"],
+        help="which issues to list (default: open)",
+    )
+    p.set_defaults(func=cmd_list)
+
+    p = sub.add_parser("show", help="show one issue")
+    p.add_argument("id", type=int)
+    p.set_defaults(func=cmd_show)
+
+    p = sub.add_parser("label", help="label one issue with the keyword rules")
+    p.add_argument("id", type=int)
+    p.set_defaults(func=cmd_label)
+    return parser
+
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,40 @@
+"""Read and write the issue files in data/.
+
+Issues come back as plain dicts, the same shape as the JSON. Use
+triage.models.Issue.from_dict() if you want the typed version.
+"""
+
+import json
+import os
+
+DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+
+# closed: issues with their final labels. open: issues waiting for triage.
+FILES = {
+    "closed": "closed_issues.json",
+    "open": "open_issues.json",
+}
+
+
+def data_path(name):
+    return os.path.join(DATA_DIR, FILES[name])
+
+
+def load(name):
+    with open(data_path(name), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_all():
+    issues = []
+    for name in FILES:
+        issues += load(name)
+    return issues
+
+
+def find(issue_id):
+    for issue in load_all():
+        if issue["id"] == issue_id:
+            return issue
+    return None
+

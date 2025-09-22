@@ -1,0 +1,46 @@
+[
+  {
+    "id": 17,
+    "title": "Dark mode please",
+    "body": "Title says it all. A white screen at night is painful.",
+    "author": "rainyday42",
+    "created": "2025-09-10",
+    "closed": null,
+    "state": "open",
+    "labels": null,
+    "resolution": null
+  },
+  {
+    "id": 23,
+    "title": "Search doesn't find words with accents",
+    "body": "Searching for resume doesn't find notes that contain résumé, and searching for résumé only finds them if I type the accent exactly. I expected search to ignore accents like most apps do.",
+    "author": "hnguyen",
+    "created": "2025-09-15",
+    "closed": null,
+    "state": "open",
+    "labels": null,
+    "resolution": null
+  },
+  {
+    "id": 26,
+    "title": "App logs me out every day",
+    "body": "Every morning the desktop app asks me to sign in again. Windows 11, Pinejot 3.2.1. Keep me signed in is checked.",
+    "author": "dev-anselm",
+    "created": "2025-09-17",
+    "closed": null,
+    "state": "open",
+    "labels": null,
+    "resolution": null
+  },
+  {
+    "id": 29,
+    "title": "PDF export cuts off long tables",
+    "body": "A table with 8 columns gets cut at column 5 when I export the note to PDF. The rest of the note looks fine.",
+    "author": "sofiaR",
+    "created": "2025-09-19",
+    "closed": null,
+    "state": "open",
+    "labels": null,
+    "resolution": null
+  }
+]

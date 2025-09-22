@@ -1,0 +1,24 @@
+[
+  {
+    "id": 14,
+    "title": "Notes disappear after syncing two devices",
+    "body": "I edited a note on my laptop in the morning and on my phone at lunch. After both synced, the laptop version was gone. No conflict copy, nothing in the trash. Pinejot 3.2.0 on macOS and Android 14.",
+    "author": "mbakari",
+    "created": "2025-09-08",
+    "closed": "2025-09-12",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P1", "component": "sync"},
+    "resolution": "Fixed in 3.2.2. Sync keeps both versions and makes a conflict copy."
+  },
+  {
+    "id": 19,
+    "title": "How do I move a note to another notebook?",
+    "body": "I put a bunch of notes in the wrong notebook. Can I move them without copy and paste?",
+    "author": "lucie_t",
+    "created": "2025-09-11",
+    "closed": "2025-09-11",
+    "state": "closed",
+    "labels": {"type": "question", "severity": "P4", "component": "editor"},
+    "resolution": "Answered: right-click the note and choose Move to. Shift-click selects several notes."
+  }
+]

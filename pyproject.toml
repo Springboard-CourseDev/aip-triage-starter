@@ -1,0 +1,21 @@
+[project]
+name = "pinejot-triage"
+version = "0.1.0.dev0"
+description = "Command-line triage for Pinejot issue reports: labels, duplicates, reports and CSV export."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+triage = "triage.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["triage"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
