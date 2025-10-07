@@ -6,7 +6,7 @@ Run `triage --help` for the list of commands.
 import argparse
 import sys
 
-from triage import __version__, rules, store
+from triage import __version__, duplicates, rules, store
 
 
 def _get_issue(issue_id):
@@ -66,6 +66,21 @@ def cmd_label(args):
     return 0
 
 
+def cmd_duplicates(args):
+    issue = _get_issue(args.id)
+    if issue is None:
+        return 1
+    candidates = store.load("closed") + store.load("open")
+    found = duplicates.find_duplicates(issue, candidates)
+    if not found:
+        print(f"No likely duplicates found for #{issue['id']}.")
+        return 0
+    print(f"Likely duplicates of #{issue['id']} {issue['title']}:")
+    for other, score in found:
+        print(f"  #{other['id']:<5} {score:.2f}  {other['state']:<7} {other['title']}")
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(prog="triage", description="Triage Pinejot issue reports.")
     parser.add_argument("--version", action="version", version=f"triage {__version__}")
@@ -88,6 +103,10 @@ def build_parser():
     p = sub.add_parser("label", help="label one issue with the keyword rules")
     p.add_argument("id", type=int)
     p.set_defaults(func=cmd_label)
+
+    p = sub.add_parser("duplicates", help="find likely duplicates of one issue")
+    p.add_argument("id", type=int)
+    p.set_defaults(func=cmd_duplicates)
     return parser
 
 
