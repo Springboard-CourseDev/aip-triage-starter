@@ -18,6 +18,7 @@ triage list
 triage show 14
 triage label 14
 triage duplicates 14
+triage export -o open.csv
 ```
 
 Run the tests with `pytest`.

@@ -6,7 +6,7 @@ Run `triage --help` for the list of commands.
 import argparse
 import sys
 
-from triage import __version__, duplicates, rules, store
+from triage import __version__, duplicates, export, rules, store
 
 
 def _get_issue(issue_id):
@@ -81,6 +81,17 @@ def cmd_duplicates(args):
     return 0
 
 
+def cmd_export(args):
+    issues = store.load("open")
+    if args.output:
+        with open(args.output, "w", newline="", encoding="utf-8") as f:
+            export.write_csv(issues, sys.stdout)
+        print(f"Wrote {len(issues)} issues to {args.output}.")
+    else:
+        export.write_csv(issues, sys.stdout)
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(prog="triage", description="Triage Pinejot issue reports.")
     parser.add_argument("--version", action="version", version=f"triage {__version__}")
@@ -107,6 +118,10 @@ def build_parser():
     p = sub.add_parser("duplicates", help="find likely duplicates of one issue")
     p.add_argument("id", type=int)
     p.set_defaults(func=cmd_duplicates)
+
+    p = sub.add_parser("export", help="export open issues as CSV")
+    p.add_argument("-o", "--output", help="file to write (default: print to the terminal)")
+    p.set_defaults(func=cmd_export)
     return parser
 
 
