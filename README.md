@@ -18,6 +18,7 @@ triage list
 triage show 14
 triage label 14
 triage duplicates 14
+triage report
 triage export -o open.csv
 ```
 

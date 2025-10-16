@@ -6,7 +6,7 @@ Run `triage --help` for the list of commands.
 import argparse
 import sys
 
-from triage import __version__, duplicates, export, rules, store
+from triage import __version__, duplicates, export, report, rules, store
 
 
 def _get_issue(issue_id):
@@ -81,6 +81,12 @@ def cmd_duplicates(args):
     return 0
 
 
+def cmd_report(args):
+    issues = store.load("open")
+    print(report.format_report(issues))
+    return 0
+
+
 def cmd_export(args):
     issues = store.load("open")
     if args.output:
@@ -118,6 +124,9 @@ def build_parser():
     p = sub.add_parser("duplicates", help="find likely duplicates of one issue")
     p.add_argument("id", type=int)
     p.set_defaults(func=cmd_duplicates)
+
+    p = sub.add_parser("report", help="summary of open issues")
+    p.set_defaults(func=cmd_report)
 
     p = sub.add_parser("export", help="export open issues as CSV")
     p.add_argument("-o", "--output", help="file to write (default: print to the terminal)")
