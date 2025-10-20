@@ -20,5 +20,71 @@
     "state": "closed",
     "labels": {"type": "question", "severity": "P4", "component": "editor"},
     "resolution": "Answered: right-click the note and choose Move to. Shift-click selects several notes."
+  },
+  {
+    "id": 26,
+    "title": "App logs me out every day",
+    "body": "Every morning the desktop app asks me to sign in again. Windows 11, Pinejot 3.2.1. Keep me signed in is checked.",
+    "author": "dev-anselm",
+    "created": "2025-09-17",
+    "closed": "2025-09-30",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P2", "component": "accounts"},
+    "resolution": "Fixed in 3.2.3. The session token was not refreshed after the computer woke from sleep."
+  },
+  {
+    "id": 31,
+    "title": "Crash when pasting a large image",
+    "body": "Pasting a screenshot (about 12 MB, PNG) into a note crashes the app on Linux. Smaller images are fine. Log attached.",
+    "author": "jpk",
+    "created": "2025-09-24",
+    "closed": "2025-09-30",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P2", "component": "editor"},
+    "resolution": "Fixed in 3.2.3."
+  },
+  {
+    "id": 36,
+    "title": "Edits on my phone overwrite what I wrote on my laptop",
+    "body": "This has happened three times now. I write on the laptop, then open the same note on my phone, and a few minutes later the laptop text is replaced by the old phone version. I lost a whole page of meeting notes yesterday.",
+    "author": "fatima.z",
+    "created": "2025-09-29",
+    "closed": "2025-10-01",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P1", "component": "sync"},
+    "resolution": "Duplicate of #14. Fixed in 3.2.2."
+  },
+  {
+    "id": 41,
+    "title": "Sync conflict: note duplicated as 'Conflicted copy'",
+    "body": "Since 3.2.2 I get a lot of notes called Conflicted copy even when I only edited on one device. The two copies look identical.",
+    "author": "mdiallo",
+    "created": "2025-10-06",
+    "closed": "2025-10-15",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P3", "component": "sync"},
+    "resolution": "Fixed in 3.2.4. The conflict check compared timestamps in different time zones."
+  },
+  {
+    "id": 44,
+    "title": "Searching for café returns nothing",
+    "body": "hi, I have a lot of notes about a café I'm opening and when i search café i get zero results. if I search caf I get them. thanks",
+    "author": "oz-the-user",
+    "created": "2025-10-09",
+    "closed": "2025-10-10",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P3", "component": "search"},
+    "resolution": "Duplicate of #23."
+  },
+  {
+    "id": 47,
+    "title": "Feature request: a darker theme for night use",
+    "body": "I write late and the bright background hurts my eyes. Could there be a dark or sepia theme? Even just for the editor would help.",
+    "author": "k.oyelaran",
+    "created": "2025-10-14",
+    "closed": "2025-10-14",
+    "state": "closed",
+    "labels": {"type": "feature request", "severity": "P4", "component": "editor"},
+    "resolution": "Duplicate of #17."
   }
 ]
