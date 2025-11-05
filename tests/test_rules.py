@@ -20,6 +20,11 @@ def test_feature_request():
     assert result["type"] == "feature request"
 
 
+def test_matched_word_listed_once():
+    result = rules.label(make_issue(title="Widget crashes on start"))
+    assert result["matched"].count("crash") == 1
+
+
 def test_component_from_keywords():
     result = rules.label(make_issue(title="Sync is slow", body="Takes ages on my laptop"))
     assert result["component"] == "sync"

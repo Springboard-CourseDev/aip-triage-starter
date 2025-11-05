@@ -6,13 +6,14 @@ Severity is on the old P1 (worst) to P4 scale. Rules are checked in order and
 the first match wins.
 """
 
-QUESTION_WORDS = ["how do i", "how can i", "is it possible", "where is", "what does"]
+QUESTION_WORDS = ["how do i", "how can i", "is there", "is it possible", "where is", "what does"]
 
 FEATURE_WORDS = [
     "feature request",
     "please add",
     "would be nice",
     "would love",
+    "would be great",
     "add support",
     "add an option",
 ]
@@ -96,7 +97,10 @@ def label(issue: dict) -> dict:
     issue_type, type_word = label_type(issue)
     severity, severity_word = label_severity(issue, issue_type)
     component, component_word = label_component(issue)
-    matched = [w for w in (type_word, severity_word, component_word) if w]
+    matched = []
+    for w in (type_word, severity_word, component_word):
+        if w and w not in matched:
+            matched.append(w)
     return {
         "type": issue_type,
         "severity": severity,
