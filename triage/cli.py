@@ -91,7 +91,7 @@ def cmd_export(args):
     issues = store.load("open")
     if args.output:
         with open(args.output, "w", newline="", encoding="utf-8") as f:
-            export.write_csv(issues, sys.stdout)
+            export.write_csv(issues, f)
         print(f"Wrote {len(issues)} issues to {args.output}.")
     else:
         export.write_csv(issues, sys.stdout)
