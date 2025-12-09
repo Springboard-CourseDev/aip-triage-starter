@@ -1,6 +1,6 @@
 """Find issues that look like duplicates of a given issue.
 
-Compares titles word by word and scores the overlap from 0 to 1. Callers
+Compares titles and bodies word by word and scores the overlap from 0 to 1. Callers
 pass in the candidates.
 """
 
@@ -25,7 +25,9 @@ def find_duplicates(issue, candidates, threshold=THRESHOLD):
     for other in candidates:
         if other["id"] == issue["id"]:
             continue
-        score = similarity(issue["title"], other["title"])
+        score = similarity(
+            issue["title"] + " " + issue["body"], other["title"] + " " + other["body"]
+        )
         if score >= threshold:
             found.append((other, score))
     found.sort(key=lambda pair: pair[1], reverse=True)
