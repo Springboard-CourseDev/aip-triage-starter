@@ -22,4 +22,4 @@ triage report
 triage export -o open.csv
 ```
 
-Run the tests with `pytest`.
+Run the tests with `pytest` and the type check with `mypy`.
