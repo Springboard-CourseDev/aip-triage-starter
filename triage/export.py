@@ -1,12 +1,14 @@
 """CSV export of open issues.
 
-The support team's weekly script reads this file. Don't change the columns
-without asking them.
+The support team's weekly script reads this file, so the columns and the
+P1 to P4 priority values must not change. See
+docs/decisions/0001-csv-export-keeps-p1-p4.md before touching it.
 """
 
 import csv
 
 from triage import rules
+from triage.severity import parse_severity, to_priority
 
 COLUMNS = ["id", "title", "type", "priority", "component", "author", "created"]
 
@@ -21,7 +23,8 @@ def to_rows(issues):
                 "id": issue["id"],
                 "title": issue["title"],
                 "type": labels["type"],
-                "priority": labels["severity"],
+                # saved labels can be on either scale; the CSV is always P1-P4
+                "priority": to_priority(parse_severity(labels["severity"])),
                 "component": labels["component"],
                 "author": issue["author"],
                 "created": issue["created"],
