@@ -1,12 +1,22 @@
 """Command-line entry point: `triage <command>`.
 
-Run `triage --help` for the list of commands.
+Run `triage --help` for the list of commands. Most commands still work on
+plain dicts from triage.store; `show` and `report` use the data classes
+(the rest will follow).
 """
 
 import argparse
 import sys
+from datetime import date
 
 from triage import __version__, duplicates, export, report, rules, store
+from triage.models import Issue, Labels
+from triage.severity import parse_severity, to_priority
+
+
+def _priority(value):
+    # list and label show the old P scale; data files can hold either
+    return to_priority(parse_severity(value))
 
 
 def _get_issue(issue_id):
@@ -25,28 +35,29 @@ def cmd_list(args):
         labels = issue.get("labels") or rules.label(issue)
         print(
             f"#{issue['id']:<5} {issue['state']:<7} {labels['type']:<16} "
-            f"{labels['severity']:<3} {labels['component']:<9} {issue['title']}"
+            f"{_priority(labels['severity']):<3} {labels['component']:<9} {issue['title']}"
         )
     return 0
 
 
 def cmd_show(args):
-    issue = _get_issue(args.id)
-    if issue is None:
+    raw = _get_issue(args.id)
+    if raw is None:
         return 1
-    print(f"#{issue['id']}  {issue['title']}")
-    print(f"State:    {issue['state']}")
-    print(f"Author:   {issue['author']}")
-    print(f"Created:  {issue['created']}")
-    if issue.get("closed"):
-        print(f"Closed:   {issue['closed']}")
-    if issue.get("labels"):
-        labels = issue["labels"]
-        print(f"Labels:   {labels['type']}, {labels['severity']}, {labels['component']}")
-    if issue.get("resolution"):
-        print(f"Resolution: {issue['resolution']}")
+    issue = Issue.from_dict(raw)
+    print(f"#{issue.id}  {issue.title}")
+    print(f"State:    {issue.state}")
+    print(f"Author:   {issue.author}")
+    print(f"Created:  {issue.created.isoformat()}")
+    if issue.closed:
+        print(f"Closed:   {issue.closed.isoformat()}")
+    if issue.labels:
+        sev = issue.labels.severity
+        print(f"Labels:   {issue.labels.type}, {sev} ({to_priority(sev)}), {issue.labels.component}")
+    if issue.resolution:
+        print(f"Resolution: {issue.resolution}")
     print()
-    print(issue["body"])
+    print(issue.body)
     return 0
 
 
@@ -57,12 +68,12 @@ def cmd_label(args):
     result = rules.label(issue)
     print(f"#{issue['id']}  {issue['title']}")
     print(f"Type:      {result['type']}")
-    print(f"Severity:  {result['severity']}")
+    print(f"Severity:  {result['severity']} ({parse_severity(result['severity'])})")
     print(f"Component: {result['component']}")
     print(f"Matched:   {', '.join(result['matched']) or '(no keywords, used defaults)'}")
     if issue["state"] == "closed" and issue.get("labels"):
         final = issue["labels"]
-        print(f"Final labels: {final['type']}, {final['severity']}, {final['component']}")
+        print(f"Final labels: {final['type']}, {_priority(final['severity'])}, {final['component']}")
     return 0
 
 
@@ -82,8 +93,13 @@ def cmd_duplicates(args):
 
 
 def cmd_report(args):
-    issues = store.load("open")
-    print(report.format_report(issues))
+    raw = store.load("open")
+    issues = [Issue.from_dict(i) for i in raw]
+    labels = {}
+    for i in raw:
+        found = i.get("labels") or rules.label(i)
+        labels[i["id"]] = Labels.from_dict(found)
+    print(report.format_report(report.build_report(issues, labels), date.today()))
     return 0
 
 

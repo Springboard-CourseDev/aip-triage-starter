@@ -23,4 +23,4 @@ pythonpath = ["."]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["triage/severity.py", "triage/models.py"]
+files = ["triage/severity.py", "triage/models.py", "triage/report.py"]
