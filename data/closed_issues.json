@@ -11,6 +11,17 @@
     "resolution": "Fixed in 3.2.2. Sync keeps both versions and makes a conflict copy."
   },
   {
+    "id": 17,
+    "title": "Dark mode please",
+    "body": "Title says it all. A white screen at night is painful.",
+    "author": "rainyday42",
+    "created": "2025-09-10",
+    "closed": "2025-11-20",
+    "state": "closed",
+    "labels": {"type": "feature request", "severity": "P4", "component": "editor"},
+    "resolution": "Shipped in 3.4.0 under Settings > Appearance."
+  },
+  {
     "id": 19,
     "title": "How do I move a note to another notebook?",
     "body": "I put a bunch of notes in the wrong notebook. Can I move them without copy and paste?",
@@ -20,6 +31,17 @@
     "state": "closed",
     "labels": {"type": "question", "severity": "P4", "component": "editor"},
     "resolution": "Answered: right-click the note and choose Move to. Shift-click selects several notes."
+  },
+  {
+    "id": 23,
+    "title": "Search doesn't find words with accents",
+    "body": "Searching for resume doesn't find notes that contain résumé, and searching for résumé only finds them if I type the accent exactly. I expected search to ignore accents like most apps do.",
+    "author": "hnguyen",
+    "created": "2025-09-15",
+    "closed": "2025-10-28",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P3", "component": "search"},
+    "resolution": "Fixed in 3.3.0. Search ignores accents."
   },
   {
     "id": 26,
@@ -33,6 +55,17 @@
     "resolution": "Fixed in 3.2.3. The session token was not refreshed after the computer woke from sleep."
   },
   {
+    "id": 29,
+    "title": "PDF export cuts off long tables",
+    "body": "A table with 8 columns gets cut at column 5 when I export the note to PDF. The rest of the note looks fine.",
+    "author": "sofiaR",
+    "created": "2025-09-19",
+    "closed": "2025-10-28",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P3", "component": "export"},
+    "resolution": "Fixed in 3.3.0. Wide tables shrink to fit the page."
+  },
+  {
     "id": 31,
     "title": "Crash when pasting a large image",
     "body": "Pasting a screenshot (about 12 MB, PNG) into a note crashes the app on Linux. Smaller images are fine. Log attached.",
@@ -44,6 +77,17 @@
     "resolution": "Fixed in 3.2.3."
   },
   {
+    "id": 33,
+    "title": "Android widget shows old note",
+    "body": "The pinned note widget on my home screen still shows text I changed two days ago. Opening the app doesn't update it.",
+    "author": "wenli88",
+    "created": "2025-09-26",
+    "closed": "2025-11-04",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P3", "component": "mobile"},
+    "resolution": "Fixed in 3.3.1."
+  },
+  {
     "id": 36,
     "title": "Edits on my phone overwrite what I wrote on my laptop",
     "body": "This has happened three times now. I write on the laptop, then open the same note on my phone, and a few minutes later the laptop text is replaced by the old phone version. I lost a whole page of meeting notes yesterday.",
@@ -53,6 +97,17 @@
     "state": "closed",
     "labels": {"type": "bug", "severity": "P1", "component": "sync"},
     "resolution": "Duplicate of #14. Fixed in 3.2.2."
+  },
+  {
+    "id": 38,
+    "title": "Add tags to notes",
+    "body": "Notebooks aren't enough for how I work. I'd like to put several tags on a note and filter the list by them.",
+    "author": "ravi-s",
+    "created": "2025-10-02",
+    "closed": "2025-10-28",
+    "state": "closed",
+    "labels": {"type": "feature request", "severity": "P4", "component": "search"},
+    "resolution": "Shipped in 3.3.0."
   },
   {
     "id": 41,
@@ -86,5 +141,225 @@
     "state": "closed",
     "labels": {"type": "feature request", "severity": "P4", "component": "editor"},
     "resolution": "Duplicate of #17."
+  },
+  {
+    "id": 52,
+    "title": "Wide tables get chopped on the right side when I print to PDF",
+    "body": "Printing to PDF from the File menu. Any table wider than the page loses its last columns. No scaling, no wrapping. Version 3.2.4, Windows.",
+    "author": "grandpa_tech",
+    "created": "2025-10-20",
+    "closed": "2025-10-21",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P3", "component": "export"},
+    "resolution": "Duplicate of #29."
+  },
+  {
+    "id": 55,
+    "title": "Have to sign in again every morning",
+    "body": "Mac app, newest version. Every day I open the lid and Pinejot wants my password again. It's getting old.",
+    "author": "thea.m",
+    "created": "2025-10-23",
+    "closed": "2025-10-23",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P2", "component": "accounts"},
+    "resolution": "Duplicate of #26."
+  },
+  {
+    "id": 58,
+    "title": "Can't open notes on iPad after update",
+    "body": "Updated to 3.3.0 on my iPad and now tapping any note shows a spinner forever. The iPhone works. Reinstalling didn't help and I'm afraid of losing my offline notes.",
+    "author": "cmorales",
+    "created": "2025-10-30",
+    "closed": "2025-11-04",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P1", "component": "mobile"},
+    "resolution": "Fixed in 3.3.1. A migration step failed on iPadOS."
+  },
+  {
+    "id": 61,
+    "title": "Home screen widget doesn't refresh",
+    "body": "Android 13. The widget is stuck on whatever the note said when I added it.",
+    "author": "petr_v",
+    "created": "2025-11-03",
+    "closed": "2025-11-04",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P3", "component": "mobile"},
+    "resolution": "Duplicate of #33."
+  },
+  {
+    "id": 63,
+    "title": "Is there a way to drag notes between notebooks",
+    "body": "On desktop I can't figure out how to drag a note into a different notebook in the sidebar. Is it supported?",
+    "author": "annika.l",
+    "created": "2025-11-06",
+    "closed": "2025-11-07",
+    "state": "closed",
+    "labels": {"type": "question", "severity": "P4", "component": "editor"},
+    "resolution": "Answered: dragging works since 3.3.0. Duplicate of #19."
+  },
+  {
+    "id": 66,
+    "title": "Images missing from exported Markdown zip",
+    "body": "Export > Markdown (.zip) gives me the .md files, but the images folder is empty and the image links point nowhere.",
+    "author": "jpk",
+    "created": "2025-11-12",
+    "closed": "2025-12-03",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P2", "component": "export"},
+    "resolution": "Fixed in 3.3.2. Images are written to an assets folder next to the notes."
+  },
+  {
+    "id": 70,
+    "title": "Where is the 2FA setting?",
+    "body": "My company asks for two-factor sign-in on every tool we use. I can't find it in Pinejot. Does it exist?",
+    "author": "s.achebe",
+    "created": "2025-11-18",
+    "closed": "2025-11-18",
+    "state": "closed",
+    "labels": {"type": "question", "severity": "P4", "component": "accounts"},
+    "resolution": "Answered: Settings > Account > Security > Two-step sign-in."
+  },
+  {
+    "id": 73,
+    "title": "Feature request: search inside attachments",
+    "body": "I attach a lot of PDFs (papers, receipts). It would be great if search looked inside them, not only at the note text.",
+    "author": "dr.weiss",
+    "created": "2025-11-24",
+    "closed": "2025-12-15",
+    "state": "closed",
+    "labels": {"type": "feature request", "severity": "P4", "component": "search"},
+    "resolution": "Not planned for now. Added to the roadmap."
+  },
+  {
+    "id": 77,
+    "title": "Paste keeps the website's formatting",
+    "body": "Copying text from a web page brings in its font, size and colors, so my notes end up a mix of five styles. I'd expect plain text, or at least text that matches the note.",
+    "author": "mbakari",
+    "created": "2025-12-01",
+    "closed": "2025-12-03",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P3", "component": "editor"},
+    "resolution": "Fixed in 3.3.2. Paste matches the note style. Ctrl+Shift+V keeps the original formatting."
+  },
+  {
+    "id": 80,
+    "title": "Checkbox order changes when syncing",
+    "body": "I reorder a checklist on desktop and after sync the phone shows the old order. Sometimes it flips back on the desktop too.",
+    "author": "hnguyen",
+    "created": "2025-12-08",
+    "closed": "2025-12-19",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P3", "component": "sync"},
+    "resolution": "Fixed in 3.3.2."
+  },
+  {
+    "id": 84,
+    "title": "Search is very slow with lots of notes",
+    "body": "Around 3,000 notes. Each search takes 4 to 6 seconds on my laptop. It used to be instant.",
+    "author": "ravi-s",
+    "created": "2025-12-15",
+    "closed": "2026-01-20",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P3", "component": "search"},
+    "resolution": "Fixed in 3.4.0. The search index is rebuilt in the background."
+  },
+  {
+    "id": 87,
+    "title": "Markdown tables not rendered in preview",
+    "body": "Typing a Markdown table shows the raw pipes in preview mode. Headings and lists render fine.",
+    "author": "e.lindqvist",
+    "created": "2025-12-22",
+    "closed": "2026-01-08",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P3", "component": "editor"},
+    "resolution": "Fixed in 3.3.3."
+  },
+  {
+    "id": 91,
+    "title": "Support for importing a folder of Markdown files",
+    "body": "I'm moving over from plain text files. Please add an option to import a folder, with subfolders becoming notebooks.",
+    "author": "lucie_t",
+    "created": "2026-01-05",
+    "closed": "2026-01-20",
+    "state": "closed",
+    "labels": {"type": "feature request", "severity": "P4", "component": "export"},
+    "resolution": "Shipped in 3.4.0."
+  },
+  {
+    "id": 94,
+    "title": "Password reset email never arrives",
+    "body": "I requested a reset five times. It's not in spam. My email is on a company domain, if that matters.",
+    "author": "t.okafor",
+    "created": "2026-01-12",
+    "closed": "2026-01-16",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P2", "component": "accounts"},
+    "resolution": "Fixed on the server. Some company mail servers rejected our sender address."
+  },
+  {
+    "id": 98,
+    "title": "Keyboard shortcut for strikethrough?",
+    "body": "Is there one? Ctrl+Shift+X does nothing for me on Windows.",
+    "author": "grandpa_tech",
+    "created": "2026-01-19",
+    "closed": "2026-01-19",
+    "state": "closed",
+    "labels": {"type": "question", "severity": "P4", "component": "editor"},
+    "resolution": "Answered: Ctrl+Shift+S on Windows and Linux, Cmd+Shift+S on Mac."
+  },
+  {
+    "id": 102,
+    "title": "App crashes on launch on Android 12 after 3.4.0",
+    "body": "Opens, white screen, closes. Every time. Android 12.",
+    "author": "wenli88",
+    "created": "2026-01-23",
+    "closed": "2026-01-26",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P1", "component": "mobile"},
+    "resolution": "Fixed in 3.4.1."
+  },
+  {
+    "id": 105,
+    "title": "Would love a word count",
+    "body": "I write essays in Pinejot and keep pasting them into another app to count words. A word count in the status bar would be enough.",
+    "author": "annika.l",
+    "created": "2026-02-02",
+    "closed": "2026-02-24",
+    "state": "closed",
+    "labels": {"type": "feature request", "severity": "P4", "component": "editor"},
+    "resolution": "Shipped in 3.4.1."
+  },
+  {
+    "id": 109,
+    "title": "Offline notes lost when phone ran out of battery",
+    "body": "I wrote notes on a flight with no internet. My phone died before landing. After charging, the notes from the flight are gone.",
+    "author": "cmorales",
+    "created": "2026-02-10",
+    "closed": "2026-03-02",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P1", "component": "sync"},
+    "resolution": "Fixed in 3.4.2. Offline edits are saved to disk right away instead of when the app closes."
+  },
+  {
+    "id": 113,
+    "title": "Subscription renewed but app says free plan",
+    "body": "Paid yesterday and got the receipt. The app still shows Free and limits me to 2 devices. I logged out and back in.",
+    "author": "dev-anselm",
+    "created": "2026-02-17",
+    "closed": "2026-02-18",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P2", "component": "accounts"},
+    "resolution": "Fixed on the server. The plan is checked again at each sign-in."
+  },
+  {
+    "id": 117,
+    "title": "What does 'Archive notebook' do exactly?",
+    "body": "Does archiving delete anything? Will archived notes still sync and show up in search?",
+    "author": "thea.m",
+    "created": "2026-02-25",
+    "closed": "2026-02-25",
+    "state": "closed",
+    "labels": {"type": "question", "severity": "P4", "component": "editor"},
+    "resolution": "Answered: archived notebooks still sync but are hidden from the sidebar and from search by default."
   }
 ]
