@@ -23,4 +23,16 @@ pythonpath = ["."]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["triage/severity.py", "triage/models.py", "triage/report.py"]
+files = ["triage"]
+
+# The older modules still pass dictionaries around and are not typed yet.
+# They are checked again once they move to the data classes.
+[[tool.mypy.overrides]]
+module = [
+    "triage.cli",
+    "triage.store",
+    "triage.rules",
+    "triage.duplicates",
+    "triage.export",
+]
+ignore_errors = true
