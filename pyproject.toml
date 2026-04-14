@@ -26,7 +26,7 @@ strict = true
 files = ["triage"]
 
 # The older modules still pass dictionaries around and are not typed yet.
-# They are checked again once they move to the data classes.
+# They are checked again once they move to the data classes (see TRI-9).
 [[tool.mypy.overrides]]
 module = [
     "triage.cli",

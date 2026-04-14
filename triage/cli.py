@@ -2,7 +2,7 @@
 
 Run `triage --help` for the list of commands. Most commands still work on
 plain dicts from triage.store; `show` and `report` use the data classes
-(the rest will follow).
+(TRI-9 tracks moving the rest).
 """
 
 import argparse

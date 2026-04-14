@@ -2,7 +2,7 @@
 
 New code should use these. The older modules (store, rules, duplicates,
 export and most of cli) still pass plain dictionaries around, so
-`Issue.from_dict` converts at the boundary. The rest move over later.
+`Issue.from_dict` converts at the boundary. Moving the rest over is TRI-9.
 """
 
 from __future__ import annotations
