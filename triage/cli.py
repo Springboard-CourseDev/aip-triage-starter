@@ -74,6 +74,16 @@ def cmd_label(args):
     if issue["state"] == "closed" and issue.get("labels"):
         final = issue["labels"]
         print(f"Final labels: {final['type']}, {_priority(final['severity'])}, {final['component']}")
+    if args.apply:
+        if issue["state"] != "open":
+            print("Only open issues can be labeled with --apply.", file=sys.stderr)
+            return 1
+        open_issues = store.load("open")
+        for item in open_issues:
+            if item["id"] == issue["id"]:
+                item["labels"] = {k: result[k] for k in ("type", "severity", "component")}
+        store.save_open(open_issues)
+        print("Saved to data/open_issues.json.")
     return 0
 
 
@@ -135,6 +145,7 @@ def build_parser():
 
     p = sub.add_parser("label", help="label one issue with the keyword rules")
     p.add_argument("id", type=int)
+    p.add_argument("--apply", action="store_true", help="save the labels to an open issue")
     p.set_defaults(func=cmd_label)
 
     p = sub.add_parser("duplicates", help="find likely duplicates of one issue")

@@ -38,3 +38,12 @@ def find(issue_id):
             return issue
     return None
 
+
+def save_open(issues):
+    # write to a temp file first so a crash can't leave half a file behind
+    path = data_path("open")
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(issues, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    os.replace(tmp, path)

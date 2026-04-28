@@ -14,3 +14,9 @@ def test_ids_are_unique_across_files():
 def test_find_returns_none_for_unknown_id():
     assert store.find(999999) is None
 
+
+def test_save_open_round_trip(data_copy):
+    issues = store.load("open")
+    issues[0]["title"] = "Changed"
+    store.save_open(issues)
+    assert store.load("open")[0]["title"] == "Changed"
