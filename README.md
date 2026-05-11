@@ -14,6 +14,7 @@ pip install -e . -r requirements-dev.txt
 ## Usage
 
 ```bash
+triage doctor
 triage list
 triage show 14
 triage label 14

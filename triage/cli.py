@@ -9,7 +9,7 @@ import argparse
 import sys
 from datetime import date
 
-from triage import __version__, duplicates, export, report, rules, store
+from triage import __version__, doctor, duplicates, export, report, rules, store
 from triage.models import Issue, Labels
 from triage.severity import parse_severity, to_priority
 
@@ -124,6 +124,12 @@ def cmd_export(args):
     return 0
 
 
+def cmd_doctor(args):
+    checks = doctor.run_checks()
+    print(doctor.format_checks(checks))
+    return 0 if doctor.all_required_ok(checks) else 1
+
+
 def build_parser():
     parser = argparse.ArgumentParser(prog="triage", description="Triage Pinejot issue reports.")
     parser.add_argument("--version", action="version", version=f"triage {__version__}")
@@ -158,6 +164,9 @@ def build_parser():
     p = sub.add_parser("export", help="export open issues as CSV")
     p.add_argument("-o", "--output", help="file to write (default: print to the terminal)")
     p.set_defaults(func=cmd_export)
+
+    p = sub.add_parser("doctor", help="check that setup worked")
+    p.set_defaults(func=cmd_doctor)
     return parser
 
 
