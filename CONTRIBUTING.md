@@ -1,0 +1,33 @@
+# Contributing
+
+Rules the team agreed on. If one gets in your way, raise it in a ticket
+instead of working around it.
+
+## Data files
+
+- Files in `data/` are never edited directly, by a person or by any tool.
+  They change only through `triage` commands, such as
+  `triage label <id> --apply`. Restoring a data file to its committed state
+  with git (`git restore data/<file>`) is allowed.
+- If a change to the data needs a command that does not exist yet, write the
+  command first, with a test.
+
+## Secrets
+
+
+## Code
+
+- New code uses the data classes in `triage/models.py` and the named
+  severity levels. See `docs/decisions/0002-typed-data-classes.md`.
+- New modules are added to the type check, not to the `ignore_errors` list.
+- The CSV export keeps its columns and P1 to P4. See
+  `docs/decisions/0001-csv-export-keeps-p1-p4.md`.
+
+## Before you open a pull request
+
+- `pytest` and `mypy` pass.
+- New behavior has a test. Don't change an existing test to make it pass
+  unless the behavior it checks is meant to change, and say so in the pull
+  request.
+- Add a line to `CHANGELOG.md` under Unreleased.
+- Link the ticket.
