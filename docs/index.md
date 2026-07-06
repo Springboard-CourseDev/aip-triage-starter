@@ -18,6 +18,7 @@ Start with the README for setup. These pages describe each part of the code.
 
 ## Other pages
 
+- [setup.md](setup.md): dependencies, the lockfile and the 7-day release-age wait.
 - [decisions/](decisions/): decision records. Read these before changing the export or the data classes.
 
 ## Old code and new code

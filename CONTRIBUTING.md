@@ -25,9 +25,10 @@ instead of working around it.
 
 ## Before you open a pull request
 
-- `pytest` and `mypy` pass.
+- `make check` passes (tests and type check).
 - New behavior has a test. Don't change an existing test to make it pass
   unless the behavior it checks is meant to change, and say so in the pull
   request.
+- If you add a dependency, use `uv add` and commit `uv.lock` with it.
 - Add a line to `CHANGELOG.md` under Unreleased.
 - Link the ticket.

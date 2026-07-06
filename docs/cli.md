@@ -1,7 +1,7 @@
 # cli: the triage command
 
-Code: `triage/cli.py`. Installed as the `triage` command by
-`pip install -e .`. Run it as `triage <command>` inside the activated
+Code: `triage/cli.py`. Installed as the `triage` command by `uv sync`. Run it
+with `uv run triage <command>`, or `triage <command>` inside the activated
 virtual environment.
 
 | Command | What it does |

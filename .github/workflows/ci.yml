@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6.0.3
+      - uses: astral-sh/setup-uv@v8.2.0
+        with:
+          version: "0.11.25"
+          python-version: "3.12"
+      - name: Install from the lockfile
+        run: uv sync --locked
+      - name: Tests
+        run: uv run pytest
+      - name: Type check
+        run: uv run mypy

@@ -1,7 +1,7 @@
 # doctor: the setup check
 
 Code: `triage/doctor.py`. One of the newer modules. Run it with
-`triage doctor`.
+`uv run triage doctor`.
 
 | Check | Passes when | Required |
 |---|---|---|

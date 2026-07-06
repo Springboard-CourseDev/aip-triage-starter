@@ -44,7 +44,7 @@ def check_packages() -> Check:
         except metadata.PackageNotFoundError:
             missing.append(name)
     if missing:
-        return Check("Dependencies", False, f"missing: {', '.join(missing)}. See the README for setup.")
+        return Check("Dependencies", False, f"missing: {', '.join(missing)}. Run make setup.")
     return Check("Dependencies", True, ", ".join(versions))
 
 

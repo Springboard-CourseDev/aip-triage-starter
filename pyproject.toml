@@ -9,12 +9,24 @@ dependencies = []
 [project.scripts]
 triage = "triage.cli:main"
 
-[build-system]
-requires = ["setuptools>=68"]
-build-backend = "setuptools.build_meta"
+[dependency-groups]
+dev = [
+    "mypy==2.1.0",
+    "pytest==9.1.1",
+]
 
-[tool.setuptools]
-packages = ["triage"]
+[build-system]
+requires = ["uv_build==0.11.25"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "triage"
+module-root = ""
+
+[tool.uv]
+# Release-age wait: ignore any package file uploaded in the last 7 days.
+# See docs/setup.md for what this does and how the lockfile records it.
+exclude-newer = "7 days"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

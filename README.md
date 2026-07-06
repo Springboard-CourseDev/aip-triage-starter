@@ -1,26 +1,67 @@
 # Pinejot triage
 
-Command-line triage for Pinejot issue reports. Keyword rules label each
-issue with a type, a priority and a component.
+A command-line tool that sorts incoming issue reports for Pinejot, a
+note-taking app with desktop, web and mobile versions. It labels each issue
+with a type, a severity and a component using keyword rules, finds likely
+duplicates, prints a summary and exports a CSV for the support team.
 
-## Setup
+Pinejot, its users and its maintainers are made up. So are all the issues.
+
+This is the starter repo for the course's weekly tasks.
+
+## Set up
+
+With [uv](https://docs.astral.sh/uv/) and Python 3.12 installed:
 
 ```bash
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -e . -r requirements-dev.txt
+make setup
 ```
 
-## Usage
+This installs the dependencies from `uv.lock`. Then check the result:
 
 ```bash
-triage doctor
-triage list
-triage show 14
-triage label 14
-triage duplicates 14
-triage report
-triage export -o open.csv
+uv run triage doctor
 ```
 
-Run the tests with `pytest` and the type check with `mypy`.
+`uv run` runs a command inside the project's virtual environment (the
+`.venv` folder that setup creates), so it uses the Python version and
+packages from `uv.lock` with no separate activation step.
+
+## Run it
+
+```bash
+uv run triage list               # open issues with the keyword rules' labels
+uv run triage list closed        # closed issues with final labels
+uv run triage show 14            # one issue in full
+uv run triage label 36           # what the keyword rules say, next to the final labels
+uv run triage duplicates 36      # likely duplicates
+uv run triage report             # summary of open issues
+uv run triage export -o open.csv # CSV for the support team
+```
+
+## Check your work
+
+```bash
+make test        # pytest
+make typecheck   # mypy
+make check       # both
+```
+
+CI runs the same checks on every push.
+
+## Where things are
+
+| Path | What it is |
+|---|---|
+| `triage/` | The application. Start with `cli.py`, which has one function per command. |
+| `tests/` | pytest tests, one file per module |
+| `data/` | The issues, as JSON. See `docs/data.md` before using them. |
+| `docs/` | One page per module, plus setup and data. Start at `docs/index.md`. |
+| `docs/decisions/` | Decisions the team made and why |
+| `tickets/` | Open work, one Markdown file per ticket |
+| `CONTRIBUTING.md` | The team's rules |
+| `AGENTS.md` | Setup and check commands for coding tools |
+
+The code is partway through a move from dictionaries to typed data classes,
+so older and newer modules look different. `docs/index.md` says which is
+which.
