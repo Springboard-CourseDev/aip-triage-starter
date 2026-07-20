@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.3.0 (2026-07-20)
+
+- Added `triage doctor`.
+- `triage label <id> --apply` saves the rule labels to an open issue.
+- Docs page for each module, decision records and the `tickets/` folder.
+- Moved to uv with a lockfile and a 7-day release-age wait.
+
 ## 0.2.0 (2026-02-16)
 
 - Added `Issue` and `Labels` data classes and the named severity levels

@@ -1,7 +1,7 @@
 # 0002: Move to typed data classes and named severity levels
 
 - Date: 2026-02-02
-- Status: accepted
+- Status: accepted, partly done
 - Decided by: Odile Varga, Tomasz Brennan, Priya Halvorsen
 
 ## Context
@@ -32,3 +32,8 @@ support team asked for words instead of numbers in the report.
 - The CSV export is an exception and keeps P1 to P4, see
   [0001](0001-csv-export-keeps-p1-p4.md).
 
+## Status, July 2026
+
+`models`, `severity`, `report` and `doctor` are done. `cli`, `store`,
+`rules`, `duplicates` and `export` still use dictionaries and P1 to P4.
+The rest of the move stopped when other work took priority. TRI-9 tracks it.

@@ -1,6 +1,6 @@
 [project]
 name = "pinejot-triage"
-version = "0.2.0"
+version = "0.3.0"
 description = "Command-line triage for Pinejot issue reports: labels, duplicates, reports and CSV export."
 readme = "README.md"
 requires-python = ">=3.12"
