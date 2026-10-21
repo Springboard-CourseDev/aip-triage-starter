@@ -4,7 +4,9 @@ version = "0.3.0"
 description = "Command-line triage for Pinejot issue reports: labels, duplicates, reports and CSV export."
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "mcp==2.3.0",
+]
 
 [project.scripts]
 triage = "triage.cli:main"
@@ -35,7 +37,7 @@ pythonpath = ["."]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["triage"]
+files = ["triage", "tools"]
 
 # The older modules still pass dictionaries around and are not typed yet.
 # They are checked again once they move to the data classes (see TRI-9).

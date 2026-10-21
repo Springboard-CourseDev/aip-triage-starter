@@ -8,6 +8,7 @@
 | Run tests | `make test` | `uv run pytest` |
 | Type check | `make typecheck` | `uv run mypy` |
 | Both checks | `make check` | |
+| Start the docs server | `make docs-server` | `uv run python tools/docs_server.py` |
 
 Run `uv run triage doctor` after setup to check the result.
 
@@ -26,8 +27,8 @@ error if the lockfile is out of date with `pyproject.toml`. Setup and CI both
 use it, so nobody installs a version that was not reviewed in a lockfile
 change.
 
-The project has no runtime dependencies. pytest and mypy are development
-dependencies.
+The project depends on the MCP Python SDK (for the docs server), plus pytest
+and mypy for development. There is no model provider package yet.
 
 ## The 7-day release-age wait
 

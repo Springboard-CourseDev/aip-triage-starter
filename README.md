@@ -59,6 +59,7 @@ CI runs the same checks on every push.
 | `docs/` | One page per module, plus setup and data. Start at `docs/index.md`. |
 | `docs/decisions/` | Decisions the team made and why |
 | `tickets/` | Open work, one Markdown file per ticket |
+| `tools/docs_server.py` | A read-only MCP server that serves `docs/` and `tickets/` |
 | `CONTRIBUTING.md` | The team's rules |
 | `AGENTS.md` | Setup and check commands for coding tools |
 

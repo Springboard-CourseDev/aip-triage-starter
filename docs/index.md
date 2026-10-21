@@ -15,6 +15,7 @@ Start with the README for setup. These pages describe each part of the code.
 | [open-issue-counts.md](open-issue-counts.md) | `triage/report.py` | The open-issue summary behind `triage report` |
 | [export.md](export.md) | `triage/export.py` | The CSV export |
 | [doctor.md](doctor.md) | `triage/doctor.py` | The setup check |
+| [docs-server.md](docs-server.md) | `tools/docs_server.py` | The read-only docs server for coding tools |
 
 ## Other pages
 
@@ -25,8 +26,9 @@ Start with the README for setup. These pages describe each part of the code.
 
 The code is partway through a move from plain dictionaries to typed data
 classes (see [decision 0002](decisions/0002-typed-data-classes.md)). The
-newer modules are `models`, `severity`, `report` and `doctor`. They use the
-data classes, the named severity levels, and pass `mypy --strict`. The older
-modules are `cli`, `store`, `rules`, `duplicates` and `export`. They pass
-dictionaries, use P1 to P4, have fewer tests, and are left out of the type
-check until they move over (TRI-9).
+newer modules are `models`, `severity`, `report`, `doctor` and
+`tools/docs_server.py`. They use the data classes, the named severity
+levels, and pass `mypy --strict`. The older modules are `cli`, `store`,
+`rules`, `duplicates` and `export`. They pass dictionaries, use P1 to P4,
+have fewer tests, and are left out of the type check until they move over
+(TRI-9).

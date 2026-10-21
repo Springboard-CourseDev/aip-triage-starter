@@ -1,4 +1,4 @@
-.PHONY: setup test typecheck check
+.PHONY: setup test typecheck check docs-server
 
 setup:
 	uv sync --locked
@@ -10,3 +10,6 @@ typecheck:
 	uv run mypy
 
 check: test typecheck
+
+docs-server:
+	uv run python tools/docs_server.py

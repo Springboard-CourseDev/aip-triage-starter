@@ -14,7 +14,7 @@ from pathlib import Path
 from triage import store
 
 MIN_PYTHON = (3, 12)
-REQUIRED_PACKAGES = ("pytest", "mypy")
+REQUIRED_PACKAGES = ("mcp", "pytest", "mypy")
 
 
 @dataclass(frozen=True)
