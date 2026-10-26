@@ -14,6 +14,9 @@ instead of working around it.
 
 ## Secrets
 
+- API keys come only from environment variables. Never put a key in a file
+  in this repo, in a test, in a log message or in a commit. See
+  `docs/decisions/0003-model-client.md`.
 
 ## Code
 
