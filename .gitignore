@@ -8,6 +8,11 @@ dist/
 build/
 *.egg-info/
 
+# Secrets: .env is the practice file copied from .env.example
+.env
+.env.*
+!.env.example
+
 # Editors and OS
 .DS_Store
 *.swp

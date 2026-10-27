@@ -2,6 +2,7 @@
 
 setup:
 	uv sync --locked
+	@if [ ! -f .env ]; then cp .env.example .env && echo "Copied .env.example to .env"; fi
 
 test:
 	uv run pytest

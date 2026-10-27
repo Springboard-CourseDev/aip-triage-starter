@@ -15,7 +15,7 @@ Python SDK, that lets a coding tool search and read this repo's `docs/` and
 
 All four are marked read-only. The server can only read Markdown files
 inside `docs/` and `tickets/`. A path that leads anywhere else, such as
-`../data/open_issues.json` or `/etc/passwd`, is refused with an
+`../data/open_issues.json`, `../.env` or `/etc/passwd`, is refused with an
 error.
 
 ## Start it by hand

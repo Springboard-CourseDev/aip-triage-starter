@@ -4,13 +4,14 @@
 
 | Task | Make | Without make |
 |---|---|---|
-| Set up | `make setup` | `uv sync --locked` |
+| Set up | `make setup` | `uv sync --locked` then `cp .env.example .env` if `.env` does not exist |
 | Run tests | `make test` | `uv run pytest` |
 | Type check | `make typecheck` | `uv run mypy` |
 | Both checks | `make check` | |
 | Start the docs server | `make docs-server` | `uv run python tools/docs_server.py` |
 
-Run `uv run triage doctor` after setup to check the result.
+The codespace runs `make setup` when it is created. Run `uv run triage doctor`
+afterward to check the result.
 
 ## uv and the lockfile
 
@@ -19,8 +20,8 @@ declared in `pyproject.toml` and pinned, with hashes, in `uv.lock`. Commit
 both files together.
 
 The build backend pin in `pyproject.toml` (`uv_build==0.11.25`) must move
-together with the uv version in `.github/workflows/ci.yml`, so both always
-name the same uv release.
+together with the uv version in `.devcontainer/Dockerfile` and
+`.github/workflows/ci.yml`, so all three always name the same uv release.
 
 `uv sync --locked` installs exactly what `uv.lock` lists and stops with an
 error if the lockfile is out of date with `pyproject.toml`. Setup and CI both
@@ -82,3 +83,19 @@ What this means in practice:
    which other packages came with it.
 3. Run `make check`.
 4. Commit `pyproject.toml` and `uv.lock` together.
+
+## Codespace
+
+`.devcontainer/` sets up a 2-core codespace with Python 3.12, uv, the GitHub
+Copilot extensions and Claude Code. It also lists `GEMINI_API_KEY`,
+`ANTHROPIC_API_KEY` and `OPENAI_API_KEY` as optional recommended secrets.
+GitHub shows them when you create a codespace with **New with options**.
+A Codespaces secret arrives as an environment variable. Never put a real key
+in a file in this repo, including `.env`.
+
+## The practice .env file
+
+`.env.example` holds one fake value, and setup copies it to `.env`, which git
+ignores. It exists so the team can test rules that keep tools away from
+secrets files. The application never reads `.env`. API keys come only from
+environment variables (see [decision 0003](decisions/0003-model-client.md)).

@@ -40,7 +40,7 @@ def test_list_and_read_tickets() -> None:
         "/etc/passwd",
         "decisions/../../pyproject.toml",
         "export.md\x00.txt",
-        "../README.md\x00",
+        "../.env\x00",
     ],
 )
 def test_read_doc_refuses_paths_outside_docs(path: str) -> None:
@@ -89,7 +89,7 @@ def test_tools_over_mcp() -> None:
         async with Client(docs_server.server) as client:
             tools = {tool.name for tool in (await client.list_tools()).tools}
             good = await client.call_tool("read_doc", {"path": "export.md"})
-            bad = await client.call_tool("read_doc", {"path": "../pyproject.toml"})
+            bad = await client.call_tool("read_doc", {"path": "../.env.example"})
             return tools, good.is_error, bad.is_error, str(bad.content)
 
     tools, good_failed, bad_failed, bad_text = asyncio.run(call())

@@ -13,6 +13,8 @@ from pathlib import Path
 
 from triage import store
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
 MIN_PYTHON = (3, 12)
 REQUIRED_PACKAGES = ("mcp", "pytest", "mypy")
 
@@ -68,8 +70,15 @@ def check_data_files(data_dir: Path | None = None) -> Check:
     return Check("Data files", True, ", ".join(counts))
 
 
+def check_env_file(root: Path | None = None) -> Check:
+    path = (root or REPO_ROOT) / ".env"
+    if path.exists():
+        return Check("Practice .env file", True, "present (not read)")
+    return Check("Practice .env file", False, "missing. Run make setup to copy .env.example.")
+
+
 def run_checks() -> list[Check]:
-    return [check_python(), check_packages(), check_data_files()]
+    return [check_python(), check_packages(), check_data_files(), check_env_file()]
 
 
 def format_checks(checks: list[Check]) -> str:

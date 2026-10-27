@@ -1,0 +1,45 @@
+{
+  "name": "Pinejot triage (Python 3.12)",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "hostRequirements": {
+    "cpus": 2
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+  },
+  "containerEnv": {
+    "UV_LINK_MODE": "copy"
+  },
+  "postCreateCommand": "make setup",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "ms-python.python"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "README.md"
+      ]
+    }
+  },
+  "secrets": {
+    "GEMINI_API_KEY": {
+      "description": "Optional. Your Gemini API key from Google AI Studio. Only needed if you use Gemini. Never paste it into a file.",
+      "documentationUrl": "https://aistudio.google.com/docs/api-key"
+    },
+    "ANTHROPIC_API_KEY": {
+      "description": "Optional. Your Claude API key from the Claude Console. Only needed if you use the Claude API. Never paste it into a file.",
+      "documentationUrl": "https://platform.claude.com/settings/keys"
+    },
+    "OPENAI_API_KEY": {
+      "description": "Optional. Your OpenAI API key. Only needed if you use the OpenAI API. Never paste it into a file.",
+      "documentationUrl": "https://platform.openai.com/api-keys"
+    }
+  }
+}

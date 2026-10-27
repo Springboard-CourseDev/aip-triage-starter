@@ -11,13 +11,16 @@ This is the starter repo for the course's weekly tasks.
 
 ## Set up
 
-With [uv](https://docs.astral.sh/uv/) and Python 3.12 installed:
+In a GitHub codespace, setup runs by itself when the codespace is created.
+To run it again, or to set up somewhere else with
+[uv](https://docs.astral.sh/uv/) and Python 3.12 installed:
 
 ```bash
 make setup
 ```
 
-This installs the dependencies from `uv.lock`. Then check the result:
+This installs the dependencies from `uv.lock` and copies `.env.example` to
+`.env`. Then check the result:
 
 ```bash
 uv run triage doctor
@@ -62,6 +65,7 @@ CI runs the same checks on every push.
 | `tools/docs_server.py` | A read-only MCP server that serves `docs/` and `tickets/` |
 | `CONTRIBUTING.md` | The team's rules |
 | `AGENTS.md` | Setup and check commands for coding tools |
+| `.devcontainer/` | The codespace setup |
 
 The code is partway through a move from dictionaries to typed data classes,
 so older and newer modules look different. `docs/index.md` says which is

@@ -24,6 +24,12 @@ def test_missing_and_broken_data_files(tmp_path: Path) -> None:
     assert "closed_issues.json is not valid JSON" in check.detail
 
 
+def test_env_file(tmp_path: Path) -> None:
+    assert not doctor.check_env_file(tmp_path).ok
+    (tmp_path / ".env").write_text("X=1\n", encoding="utf-8")
+    assert doctor.check_env_file(tmp_path).ok
+
+
 def test_info_checks_do_not_fail_the_run() -> None:
     checks = [
         doctor.Check("a", True, ""),
