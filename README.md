@@ -30,6 +30,8 @@ uv run triage doctor
 `.venv` folder that setup creates), so it uses the Python version and
 packages from `uv.lock` with no separate activation step.
 
+No API key is needed to run the tool or the tests.
+
 ## Run it
 
 ```bash

@@ -1,12 +1,16 @@
 """The setup check behind `triage doctor`.
 
-Each check returns a Check. Required checks decide the exit code.
+Each check returns a Check. Required checks decide the exit code. The API key
+check only reports whether each variable is set. It never prints a value and
+never reads the .env file.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import sys
+from collections.abc import Mapping
 from dataclasses import dataclass
 from importlib import metadata
 from pathlib import Path
@@ -17,6 +21,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 MIN_PYTHON = (3, 12)
 REQUIRED_PACKAGES = ("mcp", "pytest", "mypy")
+KEY_VARIABLES = ("GEMINI_API_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY")
+MODEL_VARIABLE = "TRIAGE_MODEL"
 
 
 @dataclass(frozen=True)
@@ -70,6 +76,13 @@ def check_data_files(data_dir: Path | None = None) -> Check:
     return Check("Data files", True, ", ".join(counts))
 
 
+def check_api_keys(environ: Mapping[str, str] | None = None) -> Check:
+    env: Mapping[str, str] = os.environ if environ is None else environ
+    names = (*KEY_VARIABLES, MODEL_VARIABLE)
+    parts = [f"{name} {'set' if env.get(name) else 'not set'}" for name in names]
+    return Check("API key variables", True, ", ".join(parts), required=False)
+
+
 def check_env_file(root: Path | None = None) -> Check:
     path = (root or REPO_ROOT) / ".env"
     if path.exists():
@@ -78,7 +91,7 @@ def check_env_file(root: Path | None = None) -> Check:
 
 
 def run_checks() -> list[Check]:
-    return [check_python(), check_packages(), check_data_files(), check_env_file()]
+    return [check_python(), check_packages(), check_data_files(), check_api_keys(), check_env_file()]
 
 
 def format_checks(checks: list[Check]) -> str:

@@ -24,6 +24,23 @@ def test_missing_and_broken_data_files(tmp_path: Path) -> None:
     assert "closed_issues.json is not valid JSON" in check.detail
 
 
+def test_variables_report_set_without_values() -> None:
+    names = (*doctor.KEY_VARIABLES, doctor.MODEL_VARIABLE)
+    env = {name: f"dummy-value-{i}" for i, name in enumerate(names)}
+    check = doctor.check_api_keys(env)
+    for name in names:
+        assert f"{name} set" in check.detail
+    for value in env.values():
+        assert value not in check.detail
+    assert not check.required
+
+
+def test_variables_report_not_set() -> None:
+    check = doctor.check_api_keys({})
+    assert "ANTHROPIC_API_KEY not set" in check.detail
+    assert "TRIAGE_MODEL not set" in check.detail
+
+
 def test_env_file(tmp_path: Path) -> None:
     assert not doctor.check_env_file(tmp_path).ok
     (tmp_path / ".env").write_text("X=1\n", encoding="utf-8")
