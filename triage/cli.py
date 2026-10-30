@@ -91,7 +91,8 @@ def cmd_duplicates(args):
     issue = _get_issue(args.id)
     if issue is None:
         return 1
-    candidates = store.load("closed") + store.load("open")
+    # recently closed issues are left out on purpose, see docs/data.md
+    candidates = store.load("archive") + store.load("open")
     found = duplicates.find_duplicates(issue, candidates)
     if not found:
         print(f"No likely duplicates found for #{issue['id']}.")
@@ -140,7 +141,7 @@ def build_parser():
         "which",
         nargs="?",
         default="open",
-        choices=["open", "closed", "all"],
+        choices=["open", "recent", "archive", "all"],
         help="which issues to list (default: open)",
     )
     p.set_defaults(func=cmd_list)

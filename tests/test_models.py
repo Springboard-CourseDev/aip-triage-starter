@@ -55,7 +55,7 @@ def test_unknown_type_is_rejected() -> None:
         Labels.from_dict({"type": "complaint", "severity": "low", "component": "editor"})
 
 
-@pytest.mark.parametrize("name", ["closed", "open"])
+@pytest.mark.parametrize("name", ["archive", "recent", "open"])
 def test_every_issue_in_the_data_converts(name: str) -> None:
     issues = [Issue.from_dict(raw) for raw in store.load(name)]
     if name == "open":

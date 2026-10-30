@@ -16,7 +16,9 @@ will not match, which is a known limit.
 
 ## Which issues are candidates
 
-`triage duplicates <id>` passes the closed and the open issues.
+`triage duplicates <id>` passes the archive and the open issues. It never
+passes the recently closed issues, because those must stay out of any
+search (see [data.md](data.md)). A test in `tests/test_cli.py` checks this.
 
 ## Changing the threshold
 

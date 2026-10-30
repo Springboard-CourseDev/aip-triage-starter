@@ -20,9 +20,8 @@ code needs to convert, it calls these functions.
 
 Where each scale is used today:
 
-- P1 to P4: `rules`, `list`, `label`, the closed issues in `data/`, and the
-  CSV export.
-- Named levels: `models`, `report` and `show`.
+- P1 to P4: `rules`, `list`, `label`, the archive data, and the CSV export.
+- Named levels: `models`, `report`, `show`, and the recent data.
 
 The CSV export keeps P1 to P4 on purpose. See
 [decision 0001](decisions/0001-csv-export-keeps-p1-p4.md). TRI-15 asks for

@@ -6,11 +6,11 @@ virtual environment.
 
 | Command | What it does |
 |---|---|
-| `triage list [open\|closed\|all]` | One line per issue: id, state, type, priority, component, title. Open issues show the keyword rules' labels; closed issues show their final labels. Default: `open`. |
+| `triage list [open\|recent\|archive\|all]` | One line per issue: id, state, type, priority, component, title. Open issues show the keyword rules' labels; closed issues show their final labels. Default: `open`. |
 | `triage show <id>` | The full issue, with labels on the named scale and the P scale. |
 | `triage label <id>` | Runs the keyword rules on one issue and shows which keywords matched. For a closed issue it also prints the final labels, so the two can be compared. |
 | `triage label <id> --apply` | Same, then saves the labels to that issue in `data/open_issues.json`. Open issues only. This changes a file that git tracks, and `list`, `report` and `export` then show the saved labels. To undo it, run `git restore data/open_issues.json`. |
-| `triage duplicates <id>` | Lists likely duplicates from the closed and the open issues. |
+| `triage duplicates <id>` | Lists likely duplicates from the archive and the open issues. |
 | `triage report` | Counts of open issues by type, severity and component, and the five oldest. |
 | `triage export [-o FILE]` | CSV of the open issues for the support team. Prints to the terminal unless `-o` is given. |
 | `triage doctor` | The setup check. Exits with 1 if a required check fails. |

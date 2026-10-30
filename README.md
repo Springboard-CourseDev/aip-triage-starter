@@ -36,10 +36,10 @@ No API key is needed to run the tool or the tests.
 
 ```bash
 uv run triage list               # open issues with the keyword rules' labels
-uv run triage list closed        # closed issues with final labels
-uv run triage show 14            # one issue in full
-uv run triage label 36           # what the keyword rules say, next to the final labels
-uv run triage duplicates 36      # likely duplicates
+uv run triage list recent        # recently closed issues with final labels
+uv run triage show 246           # one issue in full
+uv run triage label 180          # what the keyword rules say, next to the final labels
+uv run triage duplicates 244     # likely duplicates
 uv run triage report             # summary of open issues
 uv run triage export -o open.csv # CSV for the support team
 ```

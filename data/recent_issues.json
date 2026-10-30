@@ -1,0 +1,222 @@
+[
+  {
+    "id": 174,
+    "title": "Typing lag in long notes",
+    "body": "Once a note gets past a few thousand words, every keystroke takes a moment to show up. Short notes are fine. Windows 11, Pinejot 3.6.1.",
+    "author": "j.whitfield",
+    "created": "2026-08-03",
+    "closed": "2026-08-24",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "medium", "component": "editor"},
+    "resolution": "Fixed in 3.6.2. The editor only redraws the visible part of the note."
+  },
+  {
+    "id": 177,
+    "title": "Checklist items reorder themselves after sync",
+    "body": "Same as an old issue, I think. I sort my shopping list on the laptop and the phone shows it scrambled after sync. 3.6.0 on Android and Mac.",
+    "author": "petr_v",
+    "created": "2026-08-05",
+    "closed": "2026-08-24",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "medium", "component": "sync"},
+    "resolution": "Fixed in 3.6.2. The old fix did not cover checklists inside tables."
+  },
+  {
+    "id": 180,
+    "title": "Sync stuck on 'Connecting...' on Android",
+    "body": "Hello, since yesterday the Android app has been stuck on Connecting... at the top of the note list. I have tried restarting the phone and signing out and back in. The desktop app syncs normally on the same Wi-Fi. Is there anything else I can try? Android 15, Pinejot 3.6.1. Thank you!",
+    "author": "eleanor.hart",
+    "created": "2026-08-10",
+    "closed": "2026-08-13",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "high", "component": "sync"},
+    "resolution": "Fixed on the server. A certificate change broke connections from older Android builds."
+  },
+  {
+    "id": 183,
+    "title": "Export to Markdown loses images",
+    "body": "I exported a notebook to Markdown and none of the pictures came along. The .md files link to images that aren't in the zip. Please add the images to the export or tell me where they go.",
+    "author": "sofiaR",
+    "created": "2026-08-12",
+    "closed": "2026-09-01",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "high", "component": "export"},
+    "resolution": "Fixed in 3.6.3. Notebooks with spaces in the name skipped the assets folder."
+  },
+  {
+    "id": 186,
+    "title": "How do I turn on two-step sign-in?",
+    "body": "Our IT team wants it on before we roll Pinejot out to the office. I looked through Settings and didn't see it.",
+    "author": "m.osei",
+    "created": "2026-08-17",
+    "closed": "2026-08-17",
+    "state": "closed",
+    "labels": {"type": "question", "severity": "low", "component": "accounts"},
+    "resolution": "Answered: Settings > Account > Security > Two-step sign-in."
+  },
+  {
+    "id": 189,
+    "title": "Search results don't include text inside attached PDFs",
+    "body": "I expected search to look inside the PDFs I attach, but it only finds words in the note itself. Would be really useful for my research notes.",
+    "author": "dr.weiss",
+    "created": "2026-08-20",
+    "closed": "2026-08-27",
+    "state": "closed",
+    "labels": {"type": "feature request", "severity": "low", "component": "search"},
+    "resolution": "Not supported yet. Same request as an older roadmap item."
+  },
+  {
+    "id": 192,
+    "title": "Pasting from a web page brings in strange fonts again",
+    "body": "This was fixed once but it's back in 3.6. Would be great if paste matched my note style like before.",
+    "author": "mbakari",
+    "created": "2026-08-24",
+    "closed": "2026-09-08",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "medium", "component": "editor"},
+    "resolution": "Fixed in 3.6.3. A change to the editor dropped the paste setting."
+  },
+  {
+    "id": 195,
+    "title": "Feature request: export a notebook as a single PDF",
+    "body": "I would like to propose an option to export an entire notebook as one PDF document, with each note starting on a new page. At present each note must be exported separately, which is time-consuming for notebooks of 40 or more notes.",
+    "author": "dr_amara_okonkwo",
+    "created": "2026-08-28",
+    "closed": "2026-09-15",
+    "state": "closed",
+    "labels": {"type": "feature request", "severity": "low", "component": "export"},
+    "resolution": "Planned for 3.8."
+  },
+  {
+    "id": 198,
+    "title": "Can't log in after changing my email address",
+    "body": "I changed my account email in Settings yesterday. Now the app says wrong email or password with both the old and the new address. Password reset sends nothing.",
+    "author": "lakshmi.r",
+    "created": "2026-09-02",
+    "closed": "2026-09-04",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "high", "component": "accounts"},
+    "resolution": "Fixed on the server. The new address was saved but not confirmed for sign-in."
+  },
+  {
+    "id": 201,
+    "title": "How do I share a notebook with my team?",
+    "body": "We'd like three people to edit the same notebook. I can see a Share option for single notes but not for notebooks. Is that possible?",
+    "author": "c.ashworth",
+    "created": "2026-09-07",
+    "closed": "2026-09-07",
+    "state": "closed",
+    "labels": {"type": "question", "severity": "low", "component": "accounts"},
+    "resolution": "Answered: right-click the notebook in the sidebar and choose Share notebook. Needs a paid plan."
+  },
+  {
+    "id": 204,
+    "title": "Is it normal that the app uses 2 GB of memory?",
+    "body": "Task Manager shows Pinejot at around 2 GB after a day open. Restarting brings it down to 300 MB and then it grows again.",
+    "author": "grandpa_tech",
+    "created": "2026-09-10",
+    "closed": "2026-10-05",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "medium", "component": "editor"},
+    "resolution": "Fixed in 3.7.0. Closed notes were kept in memory."
+  },
+  {
+    "id": 207,
+    "title": "Add a way to pin notes to the top",
+    "body": "I have a few notes I open every day. Pinning them above the rest of the list would save me scrolling.",
+    "author": "annika.l",
+    "created": "2026-09-14",
+    "closed": "2026-10-05",
+    "state": "closed",
+    "labels": {"type": "feature request", "severity": "low", "component": "editor"},
+    "resolution": "Shipped in 3.7.0."
+  },
+  {
+    "id": 210,
+    "title": "Widget crashes when the note has an image",
+    "body": "The Android widget shows Problem loading widget if the pinned note has a picture in it. Text-only notes work.",
+    "author": "wenli88",
+    "created": "2026-09-17",
+    "closed": "2026-09-29",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "medium", "component": "mobile"},
+    "resolution": "Fixed in 3.6.4."
+  },
+  {
+    "id": 213,
+    "title": "Notes created offline are missing after reconnecting",
+    "body": "I wrote 4 notes on the train with no signal. When I got Wi-Fi they synced up, then disappeared from every device, including the phone I wrote them on.",
+    "author": "fatima.z",
+    "created": "2026-09-21",
+    "closed": "2026-09-24",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "critical", "component": "sync"},
+    "resolution": "Fixed in 3.6.5. Notes were restored from server history for affected accounts."
+  },
+  {
+    "id": 216,
+    "title": "Would be nice to have a 'last edited' sort",
+    "body": "The note list sorts by title or by date created. I almost always want the note I touched most recently.",
+    "author": "ravi-s",
+    "created": "2026-09-25",
+    "closed": "2026-10-19",
+    "state": "closed",
+    "labels": {"type": "feature request", "severity": "low", "component": "search"},
+    "resolution": "Shipped in 3.7.1."
+  },
+  {
+    "id": 219,
+    "title": "Where are deleted notes kept?",
+    "body": "I deleted a note by accident. Is there a trash or recycle bin? I can't see one in the sidebar.",
+    "author": "oz-the-user",
+    "created": "2026-09-29",
+    "closed": "2026-09-29",
+    "state": "closed",
+    "labels": {"type": "question", "severity": "low", "component": "editor"},
+    "resolution": "Answered: the Trash is at the bottom of the sidebar and keeps notes for 30 days."
+  },
+  {
+    "id": 222,
+    "title": "Two-step sign-in code not accepted",
+    "body": "The 6-digit code from my authenticator app is always rejected as invalid. The clock on my phone is set to automatic.",
+    "author": "thea.m",
+    "created": "2026-10-02",
+    "closed": "2026-10-07",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "high", "component": "accounts"},
+    "resolution": "Fixed on the server. Codes were checked against the wrong time window after a server move."
+  },
+  {
+    "id": 225,
+    "title": "The editor doesn't support tables on mobile",
+    "body": "On the Android app, tables show as plain text and I can't add one. It would make the mobile app much more useful for me.",
+    "author": "e.lindqvist",
+    "created": "2026-10-06",
+    "closed": "2026-10-20",
+    "state": "closed",
+    "labels": {"type": "feature request", "severity": "low", "component": "mobile"},
+    "resolution": "Planned for 3.8."
+  },
+  {
+    "id": 228,
+    "title": "Exported PDF has wrong page numbers",
+    "body": "Page numbers in the PDF export start at 3 and skip a number after every table.",
+    "author": "k.oyelaran",
+    "created": "2026-10-12",
+    "closed": "2026-10-26",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "medium", "component": "export"},
+    "resolution": "Fixed in 3.7.1."
+  },
+  {
+    "id": 231,
+    "title": "can i use pinejot without account",
+    "body": "want to use it only on one computer, no cloud. possible?",
+    "author": "mikko_k",
+    "created": "2026-10-19",
+    "closed": "2026-10-20",
+    "state": "closed",
+    "labels": {"type": "question", "severity": "low", "component": "accounts"},
+    "resolution": "Answered: yes. Choose Use without an account on the first screen. Sync is off in that mode."
+  }
+]

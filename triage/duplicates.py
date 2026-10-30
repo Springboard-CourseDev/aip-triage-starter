@@ -1,7 +1,8 @@
 """Find issues that look like duplicates of a given issue.
 
 Compares titles word by word and scores the overlap from 0 to 1. Callers
-pass in the candidates.
+pass in the candidates. The CLI passes the archive and the open issues, never
+the recently closed ones (see docs/data.md).
 """
 
 THRESHOLD = 0.5

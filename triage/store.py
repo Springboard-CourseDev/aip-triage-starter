@@ -9,9 +9,11 @@ import os
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 
-# closed: issues with their final labels. open: issues waiting for triage.
+# archive: older closed issues. recent: recently closed issues, never searched.
+# open: issues waiting for triage. See docs/data.md.
 FILES = {
-    "closed": "closed_issues.json",
+    "archive": "archive_issues.json",
+    "recent": "recent_issues.json",
     "open": "open_issues.json",
 }
 

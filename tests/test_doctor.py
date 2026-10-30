@@ -13,15 +13,18 @@ def test_packages_are_installed() -> None:
 
 
 def test_data_files_present_in_repo() -> None:
-    assert doctor.check_data_files().ok
+    check = doctor.check_data_files()
+    assert check.ok
+    assert "recent 20" in check.detail
 
 
 def test_missing_and_broken_data_files(tmp_path: Path) -> None:
-    (tmp_path / "closed_issues.json").write_text("[{", encoding="utf-8")
+    (tmp_path / "archive_issues.json").write_text("[]", encoding="utf-8")
+    (tmp_path / "recent_issues.json").write_text("[{", encoding="utf-8")
     check = doctor.check_data_files(tmp_path)
     assert not check.ok
     assert "open_issues.json not found" in check.detail
-    assert "closed_issues.json is not valid JSON" in check.detail
+    assert "recent_issues.json is not valid JSON" in check.detail
 
 
 def test_variables_report_set_without_values() -> None:

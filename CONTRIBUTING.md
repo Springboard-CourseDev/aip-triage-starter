@@ -11,6 +11,7 @@ instead of working around it.
   with git (`git restore data/<file>`) is allowed.
 - If a change to the data needs a command that does not exist yet, write the
   command first, with a test.
+- Never use the recently closed issues in a search, see `docs/data.md`.
 
 ## Secrets
 

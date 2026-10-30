@@ -33,32 +33,39 @@ def test_unknown_id(capsys):
 
 
 def test_label_prints_rule_result(capsys):
-    code, out, _ = run(capsys, "label", "14")
+    code, out, _ = run(capsys, "label", "265")
     assert code == 0
     assert "Type:      bug" in out
-    assert "Final labels: bug, P1, sync" in out
+    assert "Severity:  P2 (high)" in out
 
 
 def test_label_apply_saves_to_open_file(capsys, data_copy):
-    first = store.load("open")[0]["id"]
-    code, out, _ = run(capsys, "label", str(first), "--apply")
+    code, out, _ = run(capsys, "label", "265", "--apply")
     assert code == 0
     saved = {i["id"]: i for i in read_json(data_copy / "open_issues.json")}
-    assert set(saved[first]["labels"]) == {"type", "severity", "component"}
+    assert saved[265]["labels"] == {"type": "bug", "severity": "P2", "component": "editor"}
 
 
 def test_label_apply_refuses_closed_issue(capsys, data_copy):
-    before = (data_copy / "closed_issues.json").read_text(encoding="utf-8")
+    before = (data_copy / "archive_issues.json").read_text(encoding="utf-8")
     code, _, err = run(capsys, "label", "14", "--apply")
     assert code == 1
     assert "Only open issues" in err
-    assert (data_copy / "closed_issues.json").read_text(encoding="utf-8") == before
+    assert (data_copy / "archive_issues.json").read_text(encoding="utf-8") == before
 
 
-def test_duplicates_runs(capsys):
-    code, out, _ = run(capsys, "duplicates", "14")
+def test_duplicates_finds_archive_issue(capsys):
+    code, out, _ = run(capsys, "duplicates", "244")
     assert code == 0
-    assert "#14" in out
+    assert "#84" in out
+
+
+def test_duplicates_never_lists_recent_issues(capsys):
+    recent_ids = {i["id"] for i in store.load("recent")}
+    for issue in store.load("open"):
+        _, out, _ = run(capsys, "duplicates", str(issue["id"]))
+        for issue_id in recent_ids:
+            assert f"#{issue_id} " not in out
 
 
 def test_report(capsys):

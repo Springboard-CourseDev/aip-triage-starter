@@ -1,8 +1,9 @@
 from triage import store
 
 
-def test_both_files_load():
-    assert len(store.load("closed")) > 0
+def test_all_three_files_load():
+    assert len(store.load("archive")) > 0
+    assert len(store.load("recent")) > 0
     assert len(store.load("open")) > 0
 
 

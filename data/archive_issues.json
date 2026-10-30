@@ -361,5 +361,137 @@
     "state": "closed",
     "labels": {"type": "question", "severity": "P4", "component": "editor"},
     "resolution": "Answered: archived notebooks still sync but are hidden from the sidebar and from search by default."
+  },
+  {
+    "id": 121,
+    "title": "Export to HTML breaks code blocks",
+    "body": "Code blocks in the HTML export lose their line breaks. Everything ends up on one line.",
+    "author": "e.lindqvist",
+    "created": "2026-03-04",
+    "closed": "2026-03-16",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P3", "component": "export"},
+    "resolution": "Fixed in 3.4.2."
+  },
+  {
+    "id": 126,
+    "title": "Ability to lock a note with a PIN",
+    "body": "Some notes have private things in them. A PIN or fingerprint lock for each note would be nice.",
+    "author": "s.achebe",
+    "created": "2026-03-12",
+    "closed": "2026-04-02",
+    "state": "closed",
+    "labels": {"type": "feature request", "severity": "P4", "component": "accounts"},
+    "resolution": "Not planned for now. Added to the roadmap."
+  },
+  {
+    "id": 130,
+    "title": "Search ignores text in note titles",
+    "body": "If a word is only in the title, search doesn't return the note. Words in the body work.",
+    "author": "petr_v",
+    "created": "2026-03-19",
+    "closed": "2026-03-30",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P3", "component": "search"},
+    "resolution": "Fixed in 3.4.2."
+  },
+  {
+    "id": 134,
+    "title": "Cursor jumps to the end of the note while typing",
+    "body": "When sync runs in the background while I'm typing, the cursor jumps to the end of the note. It happens every few minutes and is very annoying in long notes.",
+    "author": "fatima.z",
+    "created": "2026-03-30",
+    "closed": "2026-05-11",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P2", "component": "editor"},
+    "resolution": "Fixed in 3.5.0."
+  },
+  {
+    "id": 139,
+    "title": "iPhone share sheet doesn't save the link",
+    "body": "Sharing a web page to Pinejot from the browser makes an empty note. The address of the page is missing.",
+    "author": "oz-the-user",
+    "created": "2026-04-08",
+    "closed": "2026-04-20",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P3", "component": "mobile"},
+    "resolution": "Fixed in 3.4.3."
+  },
+  {
+    "id": 143,
+    "title": "How can I back up all my notes?",
+    "body": "Before I trust the app with everything, I'd like a local backup. Is there a way to export all of it at once?",
+    "author": "k.oyelaran",
+    "created": "2026-04-16",
+    "closed": "2026-04-16",
+    "state": "closed",
+    "labels": {"type": "question", "severity": "P4", "component": "export"},
+    "resolution": "Answered: File > Export all, then choose Markdown or JSON."
+  },
+  {
+    "id": 148,
+    "title": "Sync very slow on large notebooks",
+    "body": "Notebook with around 800 notes need more than 10 minutes for sync on new device. Internet is good, I checked it.",
+    "author": "mdiallo",
+    "created": "2026-04-27",
+    "closed": "2026-05-11",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P3", "component": "sync"},
+    "resolution": "Improved in 3.5.0. The first sync downloads notes in batches."
+  },
+  {
+    "id": 152,
+    "title": "plz add calendar view",
+    "body": "would be good to see notes by date in a calendar. i use it as a diary",
+    "author": "jjj_writes",
+    "created": "2026-05-06",
+    "closed": "2026-05-20",
+    "state": "closed",
+    "labels": {"type": "feature request", "severity": "P4", "component": "editor"},
+    "resolution": "Not planned for now."
+  },
+  {
+    "id": 157,
+    "title": "Deleted notebook still shows on web app",
+    "body": "I deleted a notebook on desktop a week ago. The web app still lists it, but it's empty.",
+    "author": "t.okafor",
+    "created": "2026-05-18",
+    "closed": "2026-06-08",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P3", "component": "sync"},
+    "resolution": "Fixed in 3.5.1."
+  },
+  {
+    "id": 161,
+    "title": "Sign in with work account button does nothing",
+    "body": "On the web app, clicking Sign in with work account doesn't open anything. The pop-up blocker is off.",
+    "author": "dr.weiss",
+    "created": "2026-06-01",
+    "closed": "2026-06-08",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P2", "component": "accounts"},
+    "resolution": "Fixed in 3.5.1."
+  },
+  {
+    "id": 166,
+    "title": "Font size setting resets after restart",
+    "body": "I set the editor font to 16 and it goes back to 14 every time I restart. Linux, AppImage.",
+    "author": "jpk",
+    "created": "2026-06-22",
+    "closed": "2026-07-06",
+    "state": "closed",
+    "labels": {"type": "bug", "severity": "P3", "component": "editor"},
+    "resolution": "Fixed in 3.5.2."
+  },
+  {
+    "id": 170,
+    "title": "Search filter by date range",
+    "body": "Let me search only notes changed in the last week or month. With years of notes there are too many results.",
+    "author": "rainyday42",
+    "created": "2026-07-14",
+    "closed": "2026-07-28",
+    "state": "closed",
+    "labels": {"type": "feature request", "severity": "P4", "component": "search"},
+    "resolution": "Shipped in 3.6.0."
   }
 ]
