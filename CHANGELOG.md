@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.4.0 (2026-11-03)
+
+- Added `triage/llm.py` with the `ModelClient` interface and
+  `FakeModelClient` for tests (decision 0003). Nothing calls a model yet.
+- `triage doctor` reports which API key variables are set (TRI-11).
+- Added the read-only docs server in `tools/` for coding tools.
+- Recently closed issues moved to `data/recent_issues.json`. No search
+  covers them (see `docs/data.md`).
+
 ## 0.3.0 (2026-07-20)
 
 - Added `triage doctor`.
