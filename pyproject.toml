@@ -37,7 +37,9 @@ pythonpath = ["."]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["triage", "tools"]
+# tests/test_llm.py is checked so that FakeModelClient must keep matching
+# ModelClient. The other test files are not type-checked.
+files = ["triage", "tools", "tests/test_llm.py"]
 
 # The older modules still pass dictionaries around and are not typed yet.
 # They are checked again once they move to the data classes (see TRI-9).

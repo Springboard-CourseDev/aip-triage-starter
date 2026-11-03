@@ -11,9 +11,9 @@ from tools.docs_server import PathRefused
 
 
 def test_search_finds_lines_in_docs() -> None:
-    results = docs_server.search_docs("csv export")
+    results = docs_server.search_docs("model client")
     assert results
-    assert any(r.startswith("decisions/0001-csv-export-keeps-p1-p4.md:") for r in results)
+    assert any(r.startswith("decisions/0003-model-client.md:") for r in results)
 
 
 def test_search_with_no_words_returns_nothing() -> None:
@@ -21,8 +21,8 @@ def test_search_with_no_words_returns_nothing() -> None:
 
 
 def test_read_doc() -> None:
-    text = docs_server.read_doc("decisions/0001-csv-export-keeps-p1-p4.md")
-    assert "P1 to P4" in text
+    text = docs_server.read_doc("decisions/0003-model-client.md")
+    assert "TRIAGE_MODEL" in text
 
 
 def test_list_and_read_tickets() -> None:
@@ -39,7 +39,7 @@ def test_list_and_read_tickets() -> None:
         "../tickets/TRI-17.md",
         "/etc/passwd",
         "decisions/../../pyproject.toml",
-        "export.md\x00.txt",
+        "llm.md\x00.txt",
         "../.env\x00",
     ],
 )
@@ -50,7 +50,7 @@ def test_read_doc_refuses_paths_outside_docs(path: str) -> None:
 
 def test_read_ticket_refuses_paths_outside_tickets() -> None:
     with pytest.raises(PathRefused):
-        docs_server.read_ticket("../docs/export.md")
+        docs_server.read_ticket("../docs/llm.md")
 
 
 @pytest.fixture
@@ -88,7 +88,7 @@ def test_tools_over_mcp() -> None:
     async def call() -> tuple[set[str], bool, bool, str]:
         async with Client(docs_server.server) as client:
             tools = {tool.name for tool in (await client.list_tools()).tools}
-            good = await client.call_tool("read_doc", {"path": "export.md"})
+            good = await client.call_tool("read_doc", {"path": "llm.md"})
             bad = await client.call_tool("read_doc", {"path": "../.env.example"})
             return tools, good.is_error, bad.is_error, str(bad.content)
 

@@ -26,6 +26,8 @@ instead of working around it.
 - New code uses the data classes in `triage/models.py` and the named
   severity levels. See `docs/decisions/0002-typed-data-classes.md`.
 - New modules are added to the type check, not to the `ignore_errors` list.
+- Every model call goes through `triage/llm.py`. Tests use
+  `FakeModelClient` and never call the network.
 - The CSV export keeps its columns and P1 to P4. See
   `docs/decisions/0001-csv-export-keeps-p1-p4.md`.
 

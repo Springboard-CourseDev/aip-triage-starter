@@ -85,7 +85,7 @@ def search_docs(query: str) -> list[str]:
 
 @server.tool(annotations=READ_ONLY)
 def read_doc(path: str) -> str:
-    """Read one Markdown file from docs/, for example "export.md" or "decisions/0001-csv-export-keeps-p1-p4.md"."""
+    """Read one Markdown file from docs/, for example "llm.md" or "decisions/0003-model-client.md"."""
     return resolve_inside(DOCS_DIR, path).read_text(encoding="utf-8")
 
 
