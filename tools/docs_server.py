@@ -102,7 +102,7 @@ def list_tickets() -> list[str]:
 
 @server.tool(annotations=READ_ONLY)
 def read_ticket(name: str) -> str:
-    """Read one ticket from tickets/, for example "TRI-17.md"."""
+    """Read one ticket from tickets/, for example "TRI-21.md"."""
     return resolve_inside(TICKETS_DIR, name).read_text(encoding="utf-8")
 
 
