@@ -19,7 +19,7 @@ Dependencies are managed with [uv](https://docs.astral.sh/uv/). They are
 declared in `pyproject.toml` and pinned, with hashes, in `uv.lock`. Commit
 both files together.
 
-The build backend pin in `pyproject.toml` (`uv_build==0.11.25`) must move
+The build backend pin in `pyproject.toml` (`uv_build==0.13.6`) must move
 together with the uv version in `.devcontainer/Dockerfile` and
 `.github/workflows/ci.yml`, so all three always name the same uv release.
 

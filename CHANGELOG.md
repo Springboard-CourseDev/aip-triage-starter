@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Updated pytest to 9.2.0, mypy to 2.4.1 and uv to 0.13.6.
+
 ## 0.4.0 (2026-11-03)
 
 - Added `triage/llm.py` with the `ModelClient` interface and
