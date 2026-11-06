@@ -152,5 +152,71 @@
     "state": "open",
     "labels": null,
     "resolution": null
+  },
+  {
+    "id": 274,
+    "title": "Notes in shared notebook not showing on phone",
+    "body": "My partner added notes to our shared notebook. I see them on the desktop but not on my phone, even after pulling to refresh.",
+    "author": "c.ashworth",
+    "created": "2026-11-01",
+    "closed": null,
+    "state": "open",
+    "labels": null,
+    "resolution": null
+  },
+  {
+    "id": 277,
+    "title": "Dark theme makes links unreadable",
+    "body": "In dark mode, links are dark blue on dark gray. I can barely see them.",
+    "author": "rainyday42",
+    "created": "2026-11-02",
+    "closed": null,
+    "state": "open",
+    "labels": null,
+    "resolution": null
+  },
+  {
+    "id": 279,
+    "title": "Reminders on Android arrive late",
+    "body": "I set a reminder for 9:00 and the notification shows up around 9:20, sometimes later. Battery saver is off for Pinejot.",
+    "author": "wenli88",
+    "created": "2026-11-03",
+    "closed": null,
+    "state": "open",
+    "labels": null,
+    "resolution": null
+  },
+  {
+    "id": 282,
+    "title": "Would love keyboard shortcuts I can change",
+    "body": "Some of the default shortcuts clash with my other tools. Letting me remap them in Settings would fix it.",
+    "author": "dev-anselm",
+    "created": "2026-11-04",
+    "closed": null,
+    "state": "open",
+    "labels": null,
+    "resolution": null
+  },
+  {
+    "id": 285,
+    "title": "Is there a limit on note size?",
+    "body": "I keep a long research log in one note. Will it stop working at some point?",
+    "author": "dr.weiss",
+    "created": "2026-11-05",
+    "closed": null,
+    "state": "open",
+    "labels": null,
+    "resolution": null
+  },
+  {
+    "id": 288,
+    "title": "Two-step sign-in code rejected on my new phone",
+    "body": "I moved my authenticator app to a new phone and now Pinejot says every code is invalid. The old phone's codes worked last week.",
+    "author": "m.osei",
+    "created": "2026-11-06",
+    "closed": null,
+    "state": "open",
+    "labels": null,
+    "resolution": null
   }
 ]
