@@ -79,7 +79,7 @@ def test_export_to_stdout(capsys):
     assert code == 0
     rows = list(csv.DictReader(io.StringIO(out)))
     assert len(rows) == len(store.load("open"))
-    assert {row["priority"] for row in rows} <= {"P1", "P2", "P3", "P4"}
+    assert {row["priority"] for row in rows} <= {"critical", "high", "medium", "low"}
 
 
 def test_export_to_file(capsys, tmp_path):

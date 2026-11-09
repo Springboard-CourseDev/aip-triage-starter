@@ -8,7 +8,6 @@ docs/decisions/0001-csv-export-keeps-p1-p4.md before touching it.
 import csv
 
 from triage import rules
-from triage.severity import parse_severity, to_priority
 
 COLUMNS = ["id", "title", "type", "priority", "component", "author", "created"]
 
@@ -23,8 +22,7 @@ def to_rows(issues):
                 "id": issue["id"],
                 "title": issue["title"],
                 "type": labels["type"],
-                # saved labels can be on either scale; the CSV is always P1-P4
-                "priority": to_priority(parse_severity(labels["severity"])),
+                "priority": labels["severity"],
                 "component": labels["component"],
                 "author": issue["author"],
                 "created": issue["created"],

@@ -14,11 +14,6 @@ from triage.models import Issue, Labels
 from triage.severity import parse_severity, to_priority
 
 
-def _priority(value):
-    # list and label show the old P scale; data files can hold either
-    return to_priority(parse_severity(value))
-
-
 def _get_issue(issue_id):
     issue = store.find(issue_id)
     if issue is None:
@@ -35,7 +30,7 @@ def cmd_list(args):
         labels = issue.get("labels") or rules.label(issue)
         print(
             f"#{issue['id']:<5} {issue['state']:<7} {labels['type']:<16} "
-            f"{_priority(labels['severity']):<3} {labels['component']:<9} {issue['title']}"
+            f"{parse_severity(labels['severity']):<8} {labels['component']:<9} {issue['title']}"
         )
     return 0
 
@@ -73,7 +68,7 @@ def cmd_label(args):
     print(f"Matched:   {', '.join(result['matched']) or '(no keywords, used defaults)'}")
     if issue["state"] == "closed" and issue.get("labels"):
         final = issue["labels"]
-        print(f"Final labels: {final['type']}, {_priority(final['severity'])}, {final['component']}")
+        print(f"Final labels: {final['type']}, {final['severity']}, {final['component']}")
     if args.apply:
         if issue["state"] != "open":
             print("Only open issues can be labeled with --apply.", file=sys.stderr)

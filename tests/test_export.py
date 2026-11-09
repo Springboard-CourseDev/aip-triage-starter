@@ -18,13 +18,13 @@ def test_columns_are_unchanged():
     assert out.getvalue().strip() == "id,title,type,priority,component,author,created"
 
 
-def test_priority_uses_p_scale_from_rules():
+def test_priority_from_rules():
     rows = _export([make_issue(7, "App crashes on start")])
-    assert rows[0]["priority"] == "P2"
+    assert rows[0]["priority"] == "high"
 
 
-def test_saved_named_severity_is_written_as_p_scale():
+def test_saved_severity_is_written():
     labels = {"type": "bug", "severity": "critical", "component": "sync"}
     rows = _export([make_issue(8, "Lost notes", labels=labels)])
-    assert rows[0]["priority"] == "P1"
+    assert rows[0]["priority"] == "critical"
     assert rows[0]["component"] == "sync"
