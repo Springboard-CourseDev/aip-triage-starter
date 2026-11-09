@@ -1,10 +1,12 @@
 """Keyword rules that label an issue.
 
 label() returns a dict like
-    {"type": "bug", "severity": "P2", "component": "sync", "matched": [...]}
-Severity is on the old P1 (worst) to P4 scale. Rules are checked in order and
-the first match wins.
+    {"type": "bug", "severity": "high", "component": "sync", "matched": [...]}
+Severity uses the named levels (critical, high, medium, low). Rules are
+checked in order and the first match wins.
 """
+
+from triage.severity import Severity
 
 QUESTION_WORDS = ["how do i", "how can i", "is there", "is it possible", "where is", "what does"]
 
@@ -32,7 +34,7 @@ BUG_WORDS = [
     "stuck",
 ]
 
-# P1 words first. Anything else that looks like a bug is P3.
+# critical words first. Anything else that looks like a bug is medium.
 P1_WORDS = ["data loss", "lost", "deleted", "disappear", "security", "corrupt"]
 P2_WORDS = ["crash", "can't", "cannot", "unable", "every time", "fails"]
 
@@ -73,15 +75,15 @@ def label_type(issue):
 
 def label_severity(issue, issue_type):
     if issue_type != "bug":
-        return "P4", None
+        return Severity.LOW.value, None
     text = (issue["title"] + "\n" + issue["body"]).lower()
     w = _first_match(text, P1_WORDS)
     if w:
-        return "P1", w
+        return Severity.CRITICAL.value, w
     w = _first_match(text, P2_WORDS)
     if w:
-        return "P2", w
-    return "P3", None
+        return Severity.HIGH.value, w
+    return Severity.MEDIUM.value, None
 
 
 def label_component(issue):

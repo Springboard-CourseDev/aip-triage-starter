@@ -68,7 +68,7 @@ def cmd_label(args):
     result = rules.label(issue)
     print(f"#{issue['id']}  {issue['title']}")
     print(f"Type:      {result['type']}")
-    print(f"Severity:  {result['severity']} ({parse_severity(result['severity'])})")
+    print(f"Severity:  {result['severity']}")
     print(f"Component: {result['component']}")
     print(f"Matched:   {', '.join(result['matched']) or '(no keywords, used defaults)'}")
     if issue["state"] == "closed" and issue.get("labels"):

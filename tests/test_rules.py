@@ -6,13 +6,13 @@ from triage import rules
 def test_crash_is_a_bug():
     result = rules.label(make_issue(title="App crashes when I open a note"))
     assert result["type"] == "bug"
-    assert result["severity"] == "P2"
+    assert result["severity"] == "high"
 
 
 def test_question_mark_in_title():
     result = rules.label(make_issue(title="Where do attachments go?"))
     assert result["type"] == "question"
-    assert result["severity"] == "P4"
+    assert result["severity"] == "low"
 
 
 def test_feature_request():

@@ -36,14 +36,14 @@ def test_label_prints_rule_result(capsys):
     code, out, _ = run(capsys, "label", "265")
     assert code == 0
     assert "Type:      bug" in out
-    assert "Severity:  P2 (high)" in out
+    assert "Severity:  high" in out
 
 
 def test_label_apply_saves_to_open_file(capsys, data_copy):
     code, out, _ = run(capsys, "label", "265", "--apply")
     assert code == 0
     saved = {i["id"]: i for i in read_json(data_copy / "open_issues.json")}
-    assert saved[265]["labels"] == {"type": "bug", "severity": "P2", "component": "editor"}
+    assert saved[265]["labels"] == {"type": "bug", "severity": "high", "component": "editor"}
 
 
 def test_label_apply_refuses_closed_issue(capsys, data_copy):
