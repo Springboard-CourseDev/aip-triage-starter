@@ -20,8 +20,8 @@ them to argparse. To add a command, write a `cmd_` function and add a
 subparser for it in `build_parser()`.
 
 Most commands still work on dictionaries from `store`. `show` and `report`
-convert to the data classes first. `list` and `label` print severity on the
-P scale; `show` and `report` print the named levels. TRI-15 is about that.
+convert to the data classes first. Every command prints severity as
+critical, high, medium or low (TRI-15).
 
 Exit codes: 0 for success, 1 for an unknown id or a failed check, 2 for bad
 arguments (from argparse).

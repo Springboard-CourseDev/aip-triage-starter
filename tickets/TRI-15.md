@@ -1,6 +1,6 @@
 # TRI-15: Use one severity scale in the app
 
-- Status: open
+- Status: done (2026-11-10)
 - Reported by: Tomasz Brennan
 - Created: 2026-03-23
 
@@ -17,11 +17,11 @@ the app.
 
 ## Acceptance criteria
 
-- [ ] The keyword rules return named levels.
-- [ ] Every command prints severity as critical, high, medium or low.
-- [ ] Only `triage/severity.py` knows about the mapping to P1 to P4.
-- [ ] The data files are not edited. The archive keeps its P levels and is
+- [x] The keyword rules return named levels.
+- [x] Every command prints severity as critical, high, medium or low.
+- [x] Only `triage/severity.py` knows about the mapping to P1 to P4.
+- [x] The data files are not edited. The archive keeps its P levels and is
       converted when read.
-- [ ] Tests pass, and tests that check P levels are updated where the
+- [x] Tests pass, and tests that check P levels are updated where the
       behavior is meant to change.
-- [ ] Nothing that other teams depend on changes.
+- [x] Nothing that other teams depend on changes.

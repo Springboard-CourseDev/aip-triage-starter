@@ -20,9 +20,7 @@ code needs to convert, it calls these functions.
 
 Where each scale is used today:
 
-- P1 to P4: `rules`, `list`, `label`, the archive data, and the CSV export.
-- Named levels: `models`, `report`, `show`, and the recent data.
+- Named levels: everywhere in the app, and the recent data.
+- P1 to P4: only the archive data, which is converted when it is read.
 
-The CSV export keeps P1 to P4 on purpose. See
-[decision 0001](decisions/0001-csv-export-keeps-p1-p4.md). TRI-15 asks for
-one scale inside the app.
+TRI-15 moved the rest of the app to the named levels.
